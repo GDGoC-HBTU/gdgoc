@@ -1035,11 +1035,11 @@ const FlexCarousel = ({
         const dy = y - pointer.startY;
         const slop = pointer.touch ? 10 : 5;
         if (!pointer.dragging) {
-          if (pointer.touch && Math.abs(dy) > slop && Math.abs(dy) > Math.abs(dx)) {
+          if (pointer.touch && Math.abs(dy) > slop && Math.abs(dy) >= Math.abs(dx)) {
             pointer.down = false;
             return;
           }
-          if (Math.abs(dx) > slop) {
+          if (Math.abs(dx) > slop && (!pointer.touch || Math.abs(dx) > Math.abs(dy) * 1.25)) {
             pointer.dragging = true;
             pointer.startX = x;
             pointer.startPos = pos;
@@ -1133,7 +1133,8 @@ const FlexCarousel = ({
         dy = 0;
       }
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1;
-      const horizontal = Math.abs(dx) > Math.abs(dy);
+      const horizontal =
+        Math.abs(dx) >= 4 && Math.abs(dx) > Math.abs(dy) * 1.6;
       if (!horizontal && !s.captureWheel) return;
       e.preventDefault();
       skipIntro();
@@ -1150,13 +1151,13 @@ const FlexCarousel = ({
       const s = settingsRef.current;
       if (!s) return;
       const m = metrics(s);
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         skipIntro();
         closeFocus();
         interactedAt = performance.now();
         step(m, 1);
-      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         skipIntro();
         closeFocus();
