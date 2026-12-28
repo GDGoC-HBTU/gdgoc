@@ -38,7 +38,6 @@ export function StarBorder({
           "linear-gradient(90deg, rgba(66,133,244,0.42) 0%, rgba(234,67,53,0.42) 34%, rgba(251,188,5,0.48) 68%, rgba(52,168,83,0.42) 100%)",
       }}
     >
-      {/* Bottom gliding starlight beam — GDG Blue -> Red */}
       <span
         aria-hidden="true"
         className="animate-star-movement-bottom pointer-events-none absolute -bottom-[11px] -right-[250%] z-0 h-[55%] w-[300%] rounded-full opacity-95"
@@ -49,7 +48,6 @@ export function StarBorder({
         }}
       />
 
-      {/* Top gliding starlight beam — GDG Green -> Yellow */}
       <span
         aria-hidden="true"
         className="animate-star-movement-top pointer-events-none absolute -left-[250%] -top-[11px] z-0 h-[55%] w-[300%] rounded-full opacity-95"
@@ -60,7 +58,6 @@ export function StarBorder({
         }}
       />
 
-      {/* Inner content surface */}
       <span
         className={cn(
           "relative z-10 inline-flex w-full items-center justify-center rounded-[1px] bg-[#f9f5ec] px-5 py-2 text-[11.5px] font-semibold tracking-[0.12em] text-[#1e1c19] uppercase transition-colors duration-150 group-hover:bg-[#f2ebdc]",

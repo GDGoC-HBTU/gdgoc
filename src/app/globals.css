@@ -48,7 +48,6 @@
 }
 
 :root {
-  /* Warm architectural drafting-paper palette matching HBTU sketchback */
   --background: #f6f0e4;
   --foreground: #1e1c19;
   --card: #f9f5ec;
@@ -69,7 +68,6 @@
   --ring: #4285f4;
   --radius: 0.25rem;
 
-  /* Themed shadcn Sidebar tokens */
   --sidebar: #f8f3e8;
   --sidebar-foreground: #1e1c19;
   --sidebar-primary: #1e1c19;
@@ -97,7 +95,6 @@
   }
 }
 
-/* Subtle architectural drafting-paper grid overlay */
 .drafting-grid {
   background-image:
     linear-gradient(to right, rgba(130, 118, 96, 0.115) 1.35px, transparent 1.35px),
@@ -105,7 +102,6 @@
   background-size: 96px 96px;
 }
 
-/* React Bits StarBorder gliding border animations */
 @keyframes star-movement-bottom {
   0% {
     transform: translate(0%, 0%);
@@ -143,7 +139,6 @@
   }
 }
 
-/* Signature 4-color rectangular Google border for JOIN CHAPTER */
 .gdg-gradient-border {
   position: relative;
   background:
@@ -174,7 +169,6 @@
     border-box;
 }
 
-/* Subtle warm sunlit parchment glow + golden-cream horizon wash behind the hero GDG monogram */
 .hero-warm-glow {
   background:
     radial-gradient(
@@ -196,7 +190,6 @@
     );
 }
 
-/* Monumental 3D serif faces with directional front-top lighting for the hero G D G letters */
 .gdg-face-blue {
   background: linear-gradient(
     165deg,

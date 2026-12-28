@@ -33,7 +33,6 @@ export function MobileSidebar() {
       className="border-l border-sidebar-border bg-sidebar text-sidebar-foreground md:hidden"
     >
       <SidebarHeader className="gap-0 p-0">
-        {/* Subtle 4-color architectural top hairline */}
         <div
           className="h-[2px] w-full"
           style={{

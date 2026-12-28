@@ -37,7 +37,11 @@ const FOOTER_COLUMNS = [
     title: "Contact",
     barColor: "#4285f4",
     links: [
-      { label: "WhatsApp", href: "#" },
+      {
+        label: "WhatsApp",
+        href: "https://chat.whatsapp.com/HZHxCeLi1pvAVwNT3lXjE5",
+        external: true,
+      },
       {
         label: "Instagram",
         href: "https://www.instagram.com/gdg.hbtu",
@@ -54,9 +58,7 @@ export function SiteFooter() {
       className="drafting-grid w-full bg-[#f6f0e4] text-[#1e1c19]"
     >
       <div className="mx-auto max-w-[1360px] px-6 pb-10 pt-16 sm:px-10 lg:px-14 lg:pt-20">
-        {/* Main multi-column footer grid */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left column: Brand + blurb + Join Chapter CTA */}
           <div className="space-y-5 lg:col-span-5">
             <GdgLogo />
             <p className="max-w-[38ch] text-[14.5px] leading-[1.7] text-[#3c362e]">
@@ -69,7 +71,6 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Right 4 columns with signature Google 4-color accent bars */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
@@ -108,7 +109,6 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom hairline divider + copyright & social icons */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#dcd4c3] pt-7 sm:flex-row sm:items-center">
           <p className="text-[12.5px] tracking-[0.02em] text-[#665f54]">
             Google Developer Groups On Campus &bull; Harcourt Butler Technical
@@ -134,7 +134,7 @@ export function SiteFooter() {
               </svg>
             </a>
             <a
-              href="https://github.com/tanmay442/gdg-hbtu"
+              href="https://github.com/tanmay442/gdghbtu442"
               target="_blank"
               rel="noreferrer"
               aria-label="GDG HBTU on GitHub"

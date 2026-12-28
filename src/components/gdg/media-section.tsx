@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { MEDIA_ITEMS } from "@/lib/site-data";
 
 const FlexCarousel = dynamic(
@@ -9,7 +10,7 @@ const FlexCarousel = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[500px] w-full items-center justify-center text-[13px] font-medium text-[#7a7265] sm:h-[580px] lg:h-[640px]">
+      <div className="flex h-[400px] w-full items-center justify-center text-[13px] font-medium text-[#7a7265] sm:h-[580px] lg:h-[640px]">
         Loading media gallery…
       </div>
     ),
@@ -17,13 +18,14 @@ const FlexCarousel = dynamic(
 );
 
 export function MediaSection() {
+  const isMobile = useIsMobile();
+
   return (
     <section
       id="media"
       aria-labelledby="media-heading"
       className="w-full scroll-mt-20 border-b border-[#dfd7c7] py-16 lg:py-24"
     >
-      {/* Section header aligned with the rest of the page */}
       <div className="mx-auto mb-6 flex max-w-[1360px] flex-col justify-between gap-4 px-6 sm:flex-row sm:items-end sm:px-10 lg:px-14">
         <div>
           <div className="mb-2 flex items-center gap-2.5">
@@ -42,7 +44,7 @@ export function MediaSection() {
             Moments from Campus
           </h2>
           <p className="mt-1 text-[13px] text-[#665f54]">
-            Drag, scroll horizontally, or click any frame to expand.
+            Drag, swipe horizontally, or tap any frame to expand.
           </p>
         </div>
 
@@ -57,17 +59,20 @@ export function MediaSection() {
         </a>
       </div>
 
-      {/* Full-bleed edge-to-edge WebGL FlexCarousel — zero horizontal padding, margin, or box */}
-      <div className="relative h-[500px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]">
+      <div className="relative h-[400px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]">
         <FlexCarousel
+          key={isMobile ? "mobile" : "desktop"}
           items={MEDIA_ITEMS}
-          preset="liquid"
+          preset={isMobile ? "arch" : "liquid"}
           intro="rise"
-          fit="natural"
-          cardHeight={0.62}
-          gap={16}
+          fit={isMobile ? "square" : "natural"}
+          cardHeight={isMobile ? 0.52 : 0.62}
+          gap={isMobile ? 12 : 16}
           radius={8}
-          squeeze={0.2}
+          bend={isMobile ? 0.08 : undefined}
+          reach={isMobile ? 0.55 : undefined}
+          dispersion={isMobile ? 0.1 : undefined}
+          squeeze={isMobile ? 0.08 : 0.2}
           focusOnClick={true}
           captions={true}
           captureWheel={false}

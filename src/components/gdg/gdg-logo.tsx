@@ -22,7 +22,6 @@ export function GdgLogo({ className }: GdgLogoProps) {
       )}
       aria-label="GDG HBTU Kanpur Home"
     >
-      {/* Larger, bolder 3D-shaded GDG 4-color bracket mark with soft cast shadow */}
       <svg
         width="50"
         height="34"
@@ -75,7 +74,6 @@ export function GdgLogo({ className }: GdgLogoProps) {
         </defs>
 
         <g filter={`url(#${shadowId})`}>
-          {/* Left bracket: top red, bottom blue */}
           <rect
             x="2.2"
             y="14.8"
@@ -99,7 +97,6 @@ export function GdgLogo({ className }: GdgLogoProps) {
             strokeWidth="0.6"
           />
 
-          {/* Right bracket: top green, bottom yellow (tighter spacing to <) */}
           <rect
             x="33.8"
             y="3.1"

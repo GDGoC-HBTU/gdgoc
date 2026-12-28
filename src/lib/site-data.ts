@@ -1,4 +1,4 @@
-export type EventSeason = "latest" | "2025" | "2024";
+export type EventSeason = "2026" | "2025" | "2024";
 
 export type GdgEvent = {
   readonly id: string;
@@ -15,11 +15,24 @@ export type GdgEvent = {
 
 export const GDG_EVENTS = [
   {
+    id: "evt-2026-11-22-devfest-kanpur",
+    title: "DevFest Kanpur 2026",
+    type: "Conference",
+    date: "Nov 22, 2026",
+    season: "2026",
+    category: "AI, Cloud, Android, Flutter & Web",
+    image: "/images/events/devfest-kanpur-2026.webp",
+    description:
+      "Full-day flagship Google Developer Groups tech conference at Shatabdi Bhawan, HBTU West Campus — organized by GDG HBTU × GDG Kanpur with TNP Cell HBTU.",
+    href: "https://gdg.community.dev/events/details/google-gdg-kanpur-presents-devfest-kanpur-2026/",
+    accentColor: "#34a853",
+  },
+  {
     id: "evt-2026-08-18-agentic-ai",
     title: "IndiaMART Connect: Agentic AI & Hands-on Workshop",
     type: "Workshop",
     date: "Aug 18, 2026",
-    season: "latest",
+    season: "2026",
     category: "Agentic AI & LLMs",
     image: "/images/events/agentic-ai-indiamart.jpeg",
     description:
@@ -28,11 +41,24 @@ export const GDG_EVENTS = [
     accentColor: "#4285f4",
   },
   {
+    id: "evt-2026-06-28-icpc-and-beyond",
+    title: "ICPC and Beyond 2026",
+    type: "Interactive Session",
+    date: "Jun 28, 2026",
+    season: "2026",
+    category: "Competitive Programming & ICPC",
+    image: "/images/events/icpc-and-beyond-2026.webp",
+    description:
+      "Competitive programming & Codeforces roadmap with 3× ICPC Regionalists (AIR 60) — covering ICPC format, team selection, preparation, and live Q&A.",
+    href: "https://meet.google.com/vhv-rwwx-rbb",
+    accentColor: "#ea4335",
+  },
+  {
     id: "evt-2026-06-14-summer-bootcamp",
     title: "GDG HBTU Summer Bootcamp 2026",
     type: "Bootcamp",
     date: "Jun 14, 2026",
-    season: "latest",
+    season: "2026",
     category: "Multi-Domain Learning",
     image: "/images/events/summer-bootcamp-2026.jpeg",
     description:
@@ -45,7 +71,7 @@ export const GDG_EVENTS = [
     title: "Framework 1.0 – Flutter Kanpur × GDG HBTU",
     type: "Community Partner",
     date: "Dec 29, 2025",
-    season: "latest",
+    season: "2025",
     category: "Flutter & Community",
     image: "/images/events/framework-1-0.jpeg",
     description:
@@ -58,7 +84,7 @@ export const GDG_EVENTS = [
     title: "KodeKlash'25 – A National Level Hackathon!",
     type: "Hackathon",
     date: "Nov 14, 2025",
-    season: "latest",
+    season: "2025",
     category: "Programming / Development",
     image: "/images/events/kodeklash.webp",
     description:
@@ -188,30 +214,6 @@ export type MediaCarouselItem = {
 
 export const MEDIA_ITEMS = [
   {
-    src: "/images/events/agentic-ai-indiamart.jpeg",
-    alt: "IndiaMART Connect: Agentic AI & Hands-on Workshop poster",
-    title: "IndiaMART Connect · Agentic AI",
-    subtitle: "Aug 18, 2026 · Chemical Dept., HBTU",
-  },
-  {
-    src: "/images/events/summer-bootcamp-2026.jpeg",
-    alt: "GDG HBTU Summer Bootcamp 2026 poster",
-    title: "Summer Bootcamp 2026",
-    subtitle: "Multi-Week Learning Initiative",
-  },
-  {
-    src: "/images/events/framework-1-0.jpeg",
-    alt: "Framework 1.0 Flutter Kanpur Community Partner poster",
-    title: "Framework 1.0 × Flutter Kanpur",
-    subtitle: "Dec 29, 2025 · Community Partner",
-  },
-  {
-    src: "/images/events/kodeklash.webp",
-    alt: "KodeKlash'25 National Level Hackathon banner",
-    title: "KodeKlash'25 Hackathon",
-    subtitle: "Nov 14, 2025 · National Level",
-  },
-  {
     src: "/images/media/1.webp",
     alt: "GDG HBTU auditorium session",
     title: "Campus Session",
@@ -265,6 +267,60 @@ export const MEDIA_ITEMS = [
     title: "GDG HBTU Family",
     subtitle: "Harcourt Butler Technical University",
   },
+  {
+    src: "/images/media/10.webp",
+    alt: "GDG HBTU campus event highlight 10",
+    title: "Campus Highlights",
+    subtitle: "GDG On Campus · HBTU",
+  },
+  {
+    src: "/images/media/11.webp",
+    alt: "GDG HBTU campus event highlight 11",
+    title: "Community Energy",
+    subtitle: "GDG On Campus · HBTU",
+  },
+  {
+    src: "/images/media/12.webp",
+    alt: "GDG HBTU campus event highlight 12",
+    title: "Developer Gathering",
+    subtitle: "HBTU Kanpur",
+  },
+  {
+    src: "/images/media/13.webp",
+    alt: "GDG HBTU campus event highlight 13",
+    title: "Session Moments",
+    subtitle: "HBTU Kanpur",
+  },
+  {
+    src: "/images/media/14.webp",
+    alt: "GDG HBTU campus event highlight 14",
+    title: "Event Floor",
+    subtitle: "GDG HBTU",
+  },
+  {
+    src: "/images/media/15.webp",
+    alt: "GDG HBTU campus event highlight 15",
+    title: "Hands-on Learning",
+    subtitle: "GDG HBTU",
+  },
+  {
+    src: "/images/media/16.webp",
+    alt: "GDG HBTU campus event highlight 16",
+    title: "Behind the Scenes",
+    subtitle: "GDG HBTU",
+  },
+  {
+    src: "/images/media/17.webp",
+    alt: "GDG HBTU campus event highlight 17",
+    title: "Peer Collaboration",
+    subtitle: "GDG HBTU",
+  },
+  {
+    src: "/images/media/18.webp",
+    alt: "GDG HBTU campus event highlight 18",
+    title: "Campus Memories",
+    subtitle: "GDG On Campus · HBTU",
+  },
 ] as const satisfies readonly MediaCarouselItem[];
 
 export type TeamCategoryId = "leads" | "members" | "design";
@@ -276,6 +332,7 @@ export type TeamMember = {
   readonly initials: string;
   readonly accentColor: string;
   readonly linkedinHref: string;
+  readonly image?: string;
 };
 
 export type TeamCategory = {
@@ -296,6 +353,7 @@ export const TEAM_CATEGORIES = [
         initials: "PD",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/prakhar429dixit/",
+        image: "/images/team/prakhar-dixit.webp",
       },
       {
         id: "lead-naman-rajput",
@@ -304,6 +362,7 @@ export const TEAM_CATEGORIES = [
         initials: "NR",
         accentColor: "#ea4335",
         linkedinHref: "https://www.linkedin.com/in/naman-r-a44b78317/",
+        image: "/images/team/naman-rajput.webp",
       },
       {
         id: "lead-avanshika-sahu",
@@ -312,6 +371,7 @@ export const TEAM_CATEGORIES = [
         initials: "AS",
         accentColor: "#fbbc05",
         linkedinHref: "https://www.linkedin.com/in/avanshika-sahu-722971343/",
+        image: "/images/team/avanshika-sahu.webp",
       },
       {
         id: "lead-ansh-swaroop",
@@ -320,6 +380,7 @@ export const TEAM_CATEGORIES = [
         initials: "AS",
         accentColor: "#34a853",
         linkedinHref: "https://www.linkedin.com/in/ansh-swaroop/",
+        image: "/images/team/ansh-swaroop.webp",
       },
       {
         id: "lead-shivashish-mehrotra",
@@ -328,6 +389,7 @@ export const TEAM_CATEGORIES = [
         initials: "SM",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/shivashish-mehrotra/",
+        image: "/images/team/shivashish-mehrotra.webp",
       },
       {
         id: "lead-aditya-kumar-singh",
@@ -336,6 +398,7 @@ export const TEAM_CATEGORIES = [
         initials: "AK",
         accentColor: "#ea4335",
         linkedinHref: "https://www.linkedin.com/in/adit123kumar/",
+        image: "/images/team/aditya-kumar-singh.webp",
       },
       {
         id: "lead-himanshu-mishra",
@@ -344,6 +407,7 @@ export const TEAM_CATEGORIES = [
         initials: "HM",
         accentColor: "#fbbc05",
         linkedinHref: "https://www.linkedin.com/in/himanshu-mishra-8891b8252/",
+        image: "/images/team/himanshu-mishra.webp",
       },
       {
         id: "lead-shikha-mishra",
@@ -352,6 +416,7 @@ export const TEAM_CATEGORIES = [
         initials: "SM",
         accentColor: "#34a853",
         linkedinHref: "https://www.linkedin.com/in/shikha-mishra-26a574327/",
+        image: "/images/team/shikha-mishra.webp",
       },
       {
         id: "lead-pushkar-singh",
@@ -360,6 +425,7 @@ export const TEAM_CATEGORIES = [
         initials: "PS",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/pushkar-singh-a63972305/",
+        image: "/images/team/pushkar-singh.webp",
       },
     ],
   },
@@ -374,6 +440,7 @@ export const TEAM_CATEGORIES = [
         initials: "RT",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/rohinitiwari/",
+        image: "/images/team/rohini-tiwari.webp",
       },
       {
         id: "member-abhinav-rajput",
@@ -382,6 +449,7 @@ export const TEAM_CATEGORIES = [
         initials: "AR",
         accentColor: "#ea4335",
         linkedinHref: "https://www.linkedin.com/in/abhinav-rajput-77b733377/",
+        image: "/images/team/abhinav-rajput.webp",
       },
       {
         id: "member-samit-shukla",
@@ -390,6 +458,7 @@ export const TEAM_CATEGORIES = [
         initials: "SS",
         accentColor: "#fbbc05",
         linkedinHref: "https://www.linkedin.com/in/samits009/",
+        image: "/images/team/samit-shukla.webp",
       },
       {
         id: "member-pranjal-patel",
@@ -398,6 +467,7 @@ export const TEAM_CATEGORIES = [
         initials: "PP",
         accentColor: "#34a853",
         linkedinHref: "https://www.linkedin.com/in/pranjal-patel-b735b8381/",
+        image: "/images/team/pranjal-patel.webp",
       },
       {
         id: "member-divyansh-shukla",
@@ -406,6 +476,7 @@ export const TEAM_CATEGORIES = [
         initials: "DS",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/itsdivyanshuno/",
+        image: "/images/team/divyansh-shukla.webp",
       },
       {
         id: "member-manoj-yadav",
@@ -414,14 +485,16 @@ export const TEAM_CATEGORIES = [
         initials: "MY",
         accentColor: "#ea4335",
         linkedinHref: "https://www.linkedin.com/in/manoj-yadav-3a864a28a/",
+        image: "/images/team/manoj-yadav.webp",
       },
       {
-        id: "member-bal-govind-shukla",
-        name: "Bal Govind Shukla",
-        subtitle: "CHE'29",
-        initials: "BG",
+        id: "member-tanmay-goel",
+        name: "Tanmay Goel",
+        subtitle: "BS'29",
+        initials: "TG",
         accentColor: "#fbbc05",
-        linkedinHref: "https://www.linkedin.com/in/balgovind-shukla-632366244/",
+        linkedinHref: "https://www.linkedin.com/in/goeltanmay442/",
+        image: "/images/team/tanmay-goel-v2.webp",
       },
       {
         id: "member-aditya-lodhi",
@@ -430,14 +503,16 @@ export const TEAM_CATEGORIES = [
         initials: "AL",
         accentColor: "#34a853",
         linkedinHref: "https://www.linkedin.com/in/aditya-rajput-54898338a/",
+        image: "/images/team/aditya-lodhi.webp",
       },
       {
-        id: "member-tanmay-goel",
-        name: "Tanmay Goel",
-        subtitle: "BS'29",
-        initials: "TG",
+        id: "member-bal-govind-shukla",
+        name: "Bal Govind Shukla",
+        subtitle: "CHE'29",
+        initials: "BG",
         accentColor: "#4285f4",
-        linkedinHref: "https://www.linkedin.com/in/goeltanmay442/",
+        linkedinHref: "https://www.linkedin.com/in/balgovind-shukla-632366244/",
+        image: "/images/team/bal-govind-shukla.webp",
       },
     ],
   },
@@ -452,6 +527,7 @@ export const TEAM_CATEGORIES = [
         initials: "SS",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/shivi20/",
+        image: "/images/team/shivansh-srivastava.webp",
       },
       {
         id: "design-shruti-singh",
@@ -460,6 +536,7 @@ export const TEAM_CATEGORIES = [
         initials: "SS",
         accentColor: "#ea4335",
         linkedinHref: "https://www.linkedin.com/in/shruti-singh-a9582438a/",
+        image: "/images/team/shruti-singh.webp",
       },
       {
         id: "design-om-jaiswal",
@@ -468,6 +545,7 @@ export const TEAM_CATEGORIES = [
         initials: "OJ",
         accentColor: "#fbbc05",
         linkedinHref: "https://www.linkedin.com/in/om-jaiswal-305351380/",
+        image: "/images/team/om-jaiswal.webp",
       },
       {
         id: "design-mridul-kushwaha",
@@ -476,6 +554,7 @@ export const TEAM_CATEGORIES = [
         initials: "MK",
         accentColor: "#34a853",
         linkedinHref: "https://www.linkedin.com/in/mradul-kushwaha-0ab060397/",
+        image: "/images/team/mridul-kushwaha.webp",
       },
       {
         id: "design-gaurav-gupta",
@@ -484,6 +563,7 @@ export const TEAM_CATEGORIES = [
         initials: "GG",
         accentColor: "#4285f4",
         linkedinHref: "https://www.linkedin.com/in/gaurav-gupta-4a3522380/",
+        image: "/images/team/gaurav-gupta.webp",
       },
     ],
   },

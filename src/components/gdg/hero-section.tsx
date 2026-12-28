@@ -36,7 +36,6 @@ function MonumentalLetter({ char, variant }: MonumentalLetterProps) {
 
   return (
     <span className="relative inline-block">
-      {/* Deep, multi-layered warm directional cast shadow onto the drafting paper */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none text-transparent"
@@ -52,7 +51,6 @@ function MonumentalLetter({ char, variant }: MonumentalLetterProps) {
         {char}
       </span>
 
-      {/* Dimensional 3D side/bottom bevel extrusion */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none"
@@ -74,7 +72,6 @@ function MonumentalLetter({ char, variant }: MonumentalLetterProps) {
         {char}
       </span>
 
-      {/* Crisp top-left specular highlight rim */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none opacity-85"
@@ -86,7 +83,6 @@ function MonumentalLetter({ char, variant }: MonumentalLetterProps) {
         {char}
       </span>
 
-      {/* Main rich gradient front face */}
       <span className={`relative ${faceClass}`}>{char}</span>
     </span>
   );
@@ -98,19 +94,16 @@ export function HeroSection() {
       aria-label="GDG HBTU Kanpur Hero"
       className="relative w-full overflow-hidden border-b border-[#dfd7c7] bg-[#f6f0e4]"
     >
-      {/* Subtle architectural drafting paper grid */}
       <div
         className="drafting-grid pointer-events-none absolute inset-0 opacity-90"
         aria-hidden="true"
       />
 
-      {/* Warm sunlit radial glow + gentle paper vignette for extra depth */}
       <div
         className="hero-warm-glow pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
 
-      {/* Delicate architectural elevation guide lines matching the reference composition */}
       <div
         className="pointer-events-none absolute inset-0 w-full"
         aria-hidden="true"
@@ -121,19 +114,13 @@ export function HeroSection() {
         <div className="absolute inset-y-0 right-[5%] w-[1.35px] bg-[#8c7f68]/16" />
       </div>
 
-      {/*
-        Full-bleed edge-to-edge architectural stage (zero left/right margin or padding).
-        Cropped at the bottom so the main gate perspective lines meet the bottom edge cleanly.
-      */}
       <div className="relative w-full pt-3 sm:pt-2 md:pt-0">
         <div className="@container relative w-[124%] -ml-[12%] sm:w-[112%] sm:-ml-[6%] md:ml-0 md:w-full">
-          {/* Horizontal drafting guide line behind the upper GDG roofline */}
           <div
             className="pointer-events-none absolute inset-x-[18%] top-[15.5%] z-0 h-[1.35px] bg-[#8c7f68]/20"
             aria-hidden="true"
           />
 
-          {/* Warm cream ambient light wash in the region below G D G / above the roofline */}
           <div
             className="pointer-events-none absolute inset-x-[12%] top-[24%] z-[5] h-[28%] rounded-full blur-2xl"
             style={{
@@ -143,7 +130,6 @@ export function HeroSection() {
             aria-hidden="true"
           />
 
-          {/* Layer 1: Monumental 3D G D G Serif Monogram positioned behind the roofline */}
           <div
             className="pointer-events-none absolute inset-x-0 top-[11.8%] z-10 flex select-none items-start justify-center"
             aria-label="GDG"
@@ -155,7 +141,6 @@ export function HeroSection() {
             </h1>
           </div>
 
-          {/* Subtle cream light haze kissing the bottom edge of G D G right above the roofline */}
           <div
             className="pointer-events-none absolute inset-x-[16%] top-[36%] z-[15] h-[14%]"
             style={{
@@ -165,7 +150,6 @@ export function HeroSection() {
             aria-hidden="true"
           />
 
-          {/* Layer 2: Cleaned, edge-to-edge, bottom-cropped HBTU Mukhya Bhawan architectural pencil sketch */}
           <Image
             src="/images/hbtu-sketch-v3.png"
             alt="Harcourt Butler Technical University Mukhya Bhawan architectural elevation sketch"

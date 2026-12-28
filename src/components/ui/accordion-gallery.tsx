@@ -77,7 +77,6 @@ export function AccordionGallery({
                 : "h-[68px] border-[#dcd4c3] md:h-full md:flex-1"
             )}
           >
-            {/* Background image with subtle parallax scale & grayscale-to-color */}
             <Image
               src={item.image}
               alt={item.alt ?? item.label}
@@ -94,7 +93,6 @@ export function AccordionGallery({
               )}
             />
 
-            {/* Legibility gradient overlay */}
             <div
               className={cn(
                 "pointer-events-none absolute inset-0 transition-opacity duration-500",
@@ -105,7 +103,6 @@ export function AccordionGallery({
               aria-hidden="true"
             />
 
-            {/* Collapsed panel title peek (desktop vertical / mobile compact) */}
             <div
               className={cn(
                 "pointer-events-none absolute inset-0 flex items-center justify-between px-4 transition-opacity duration-300 md:flex-col md:justify-end md:px-0 md:pb-6",
@@ -127,7 +124,6 @@ export function AccordionGallery({
               ) : null}
             </div>
 
-            {/* Expanded panel staggered caption & action */}
             <div
               className={cn(
                 "absolute inset-x-0 bottom-0 flex flex-col justify-end p-5 transition-all duration-500 sm:p-6",

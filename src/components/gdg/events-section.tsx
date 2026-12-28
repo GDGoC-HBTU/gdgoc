@@ -9,13 +9,13 @@ import { GDG_EVENTS, type EventSeason } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const SEASON_TABS = [
-  { id: "latest", label: "Latest (4)" },
-  { id: "2025", label: "2025 (4)" },
+  { id: "2026", label: "2026 Season (4)" },
+  { id: "2025", label: "2025 (6)" },
   { id: "2024", label: "2024 Archive (5)" },
 ] as const satisfies readonly { readonly id: EventSeason; readonly label: string }[];
 
 const EVENTS_BY_SEASON: Record<EventSeason, readonly AccordionGalleryItem[]> = {
-  latest: GDG_EVENTS.filter((event) => event.season === "latest").map(
+  "2026": GDG_EVENTS.filter((event) => event.season === "2026").map(
     (event) => ({
       id: event.id,
       image: event.image,
@@ -57,7 +57,7 @@ const EVENTS_BY_SEASON: Record<EventSeason, readonly AccordionGalleryItem[]> = {
 };
 
 export function EventsSection() {
-  const [selectedSeason, setSelectedSeason] = useState<EventSeason>("latest");
+  const [selectedSeason, setSelectedSeason] = useState<EventSeason>("2026");
   const currentItems = EVENTS_BY_SEASON[selectedSeason];
 
   return (

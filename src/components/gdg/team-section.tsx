@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { User } from "lucide-react";
 import { TEAM_CATEGORIES, type TeamCategoryId } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
@@ -51,7 +52,6 @@ export function TeamSection() {
         </h2>
       </div>
 
-      {/* Category pill tabs matching Reference Image 2 in warm drafting-paper theme */}
       <div
         role="tablist"
         aria-label="Team categories"
@@ -79,51 +79,65 @@ export function TeamSection() {
         })}
       </div>
 
-      {/* 3-column horizontal member cards with circular avatar placeholder + LinkedIn icon */}
       <div
         role="tabpanel"
         aria-label={activeCategory.label}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
-        {activeCategory.members.map((member) => (
-          <div
-            key={member.id}
-            className="group flex items-center justify-between gap-4 rounded-[8px] border border-[#dcd4c3] bg-[#f9f5ec]/95 px-5 py-4 transition-all duration-150 hover:border-[#bfb5a2] hover:bg-[#fcf9f2] hover:shadow-[0_6px_18px_rgba(40,32,18,0.06)]"
-          >
-            <div className="flex min-w-0 items-center gap-4">
-              {/* Circular avatar placeholder ready for real member photos */}
-              <div
-                className="relative flex size-13 shrink-0 items-center justify-center rounded-full border border-[#d6cdbb] bg-[#eee6d5] text-[#665f54]"
-                aria-hidden="true"
-              >
-                <User className="size-5 opacity-75" />
-                <span
-                  className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-[#f9f5ec]"
-                  style={{ backgroundColor: member.accentColor }}
-                />
-              </div>
-
-              <div className="min-w-0">
-                <h3 className="truncate text-[15px] font-semibold text-[#1e1c19]">
-                  {member.name}
-                </h3>
-                <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#665f54]">
-                  {member.subtitle}
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={member.linkedinHref}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${member.name} LinkedIn profile`}
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0a66c2] text-white transition-transform duration-150 hover:scale-105 hover:bg-[#08529c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+        {activeCategory.members.map((member) => {
+          const image = "image" in member ? member.image : undefined;
+          return (
+            <div
+              key={member.id}
+              className="group flex items-center justify-between gap-4 rounded-[8px] border border-[#dcd4c3] bg-[#f9f5ec]/95 px-5 py-4 transition-all duration-150 hover:border-[#bfb5a2] hover:bg-[#fcf9f2] hover:shadow-[0_6px_18px_rgba(40,32,18,0.06)]"
             >
-              <LinkedInIcon />
-            </a>
-          </div>
-        ))}
+              <div className="flex min-w-0 items-center gap-4">
+                <div className="relative size-13 shrink-0">
+                  <div
+                    className="flex size-full items-center justify-center overflow-hidden rounded-full border border-[#d6cdbb] bg-[#eee6d5] text-[#665f54]"
+                    aria-hidden={!image}
+                  >
+                    {image ? (
+                      <Image
+                        src={image}
+                        alt={member.name}
+                        width={52}
+                        height={52}
+                        className="size-full object-cover object-top"
+                      />
+                    ) : (
+                      <User className="size-5 opacity-75" />
+                    )}
+                  </div>
+                  <span
+                    className="absolute bottom-0 right-0 size-2.5 rounded-full border-2 border-[#f9f5ec]"
+                    style={{ backgroundColor: member.accentColor }}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="truncate text-[15px] font-semibold text-[#1e1c19]">
+                    {member.name}
+                  </h3>
+                  <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#665f54]">
+                    {member.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={member.linkedinHref}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${member.name} LinkedIn profile`}
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#0a66c2] text-white transition-transform duration-150 hover:scale-105 hover:bg-[#08529c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+              >
+                <LinkedInIcon />
+              </a>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

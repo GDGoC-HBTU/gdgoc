@@ -13,10 +13,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#dfd7c7] bg-[#f6f0e4]/95 backdrop-blur-xs">
       <div className="mx-auto flex h-16 w-full items-center justify-between px-7 sm:px-12 lg:h-[74px] lg:px-[84px]">
-        {/* Brand mark */}
         <GdgLogo />
 
-        {/* Desktop center navigation with architectural dot separators */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-4 md:flex lg:gap-5"
@@ -41,12 +39,10 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Desktop CTA */}
         <div className="hidden md:block">
           <JoinChapterButton />
         </div>
 
-        {/* Mobile shadcn Sidebar trigger */}
         <button
           type="button"
           onClick={toggleSidebar}
