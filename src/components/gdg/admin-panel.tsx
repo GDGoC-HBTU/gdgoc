@@ -73,7 +73,7 @@ const EMPTY_EVENT_FORM: EventFormState = {
   type: "Workshop",
   accentColor: "#4285f4",
   poster: false,
-  image: "/images/events/gdg-default-event.webp",
+  image: "/api/assets/events/gdg-default-event.webp",
   about: "",
   link: "",
   instagramPost: "",
