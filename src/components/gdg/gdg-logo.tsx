@@ -129,7 +129,7 @@ export function GdgLogo({ className }: GdgLogoProps) {
           <span className="text-[#ea4335]">D</span>
           <span className="text-[#34a853]">G</span>
         </span>
-        <span className="mt-[2px] text-[10.5px] font-bold tracking-[0.11em] text-[#3c362e] uppercase">
+        <span className="mt-[2px] text-[10.5px] font-bold tracking-[0.11em] text-[#3c362e] uppercase dark:text-[#c7bfb1]">
           HBTU - KANPUR
         </span>
       </span>

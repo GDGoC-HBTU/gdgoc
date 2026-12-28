@@ -74,8 +74,8 @@ export function AccordionGallery({
             className={cn(
               "group relative cursor-pointer overflow-hidden rounded-[6px] border bg-[#211e1a] outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               isActive
-                ? "h-[310px] border-[#b8ae9c] shadow-[0_14px_32px_rgba(38,30,18,0.14)] md:h-full md:flex-[4.2]"
-                : "h-[68px] border-[#dcd4c3] md:h-full md:flex-1"
+                ? "h-[310px] border-[#b8ae9c] shadow-[0_14px_32px_rgba(38,30,18,0.14)] md:h-full md:flex-[4.2] dark:border-[#4c453a] dark:shadow-[0_16px_36px_rgba(0,0,0,0.5)]"
+                : "h-[68px] border-[#dcd4c3] md:h-full md:flex-1 dark:border-[#2e2a24]"
             )}
           >
             <Image

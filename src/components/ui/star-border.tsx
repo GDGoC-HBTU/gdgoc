@@ -60,7 +60,7 @@ export function StarBorder({
 
       <span
         className={cn(
-          "relative z-10 inline-flex w-full items-center justify-center rounded-[1px] bg-[#f9f5ec] px-5 py-2 text-[11.5px] font-semibold tracking-[0.12em] text-[#1e1c19] uppercase transition-colors duration-150 group-hover:bg-[#f2ebdc]",
+          "relative z-10 inline-flex w-full items-center justify-center rounded-[1px] bg-[#f9f5ec] px-5 py-2 text-[11.5px] font-semibold tracking-[0.12em] text-[#1e1c19] uppercase transition-colors duration-150 group-hover:bg-[#f2ebdc] dark:bg-[#1b1916] dark:text-[#f3ede0] dark:group-hover:bg-[#25221d]",
           innerClassName
         )}
       >

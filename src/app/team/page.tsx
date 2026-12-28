@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <SiteShell>
-      <div className="drafting-grid min-h-[70vh] w-full border-b border-[#dfd7c7] bg-[#f6f0e4]">
+      <div className="drafting-grid min-h-[70vh] w-full border-b border-[#dfd7c7] bg-[#f6f0e4] dark:border-[#2a2620] dark:bg-[#131210]">
         <TeamPageView />
       </div>
       <SiteFooter />

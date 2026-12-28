@@ -92,7 +92,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="GDG HBTU Kanpur Hero"
-      className="relative w-full overflow-hidden border-b border-[#dfd7c7] bg-[#f6f0e4]"
+      className="relative w-full overflow-hidden border-b border-[#dfd7c7] bg-[#f6f0e4] dark:border-[#2a2620] dark:bg-[#131210]"
     >
       <div
         className="drafting-grid pointer-events-none absolute inset-0 opacity-90"
@@ -108,24 +108,33 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 w-full"
         aria-hidden="true"
       >
-        <div className="absolute inset-y-0 left-[5%] w-[1.35px] bg-[#8c7f68]/16" />
-        <div className="absolute inset-y-0 left-[22.5%] w-[1.35px] bg-[#8c7f68]/19" />
-        <div className="absolute inset-y-0 right-[22.5%] w-[1.35px] bg-[#8c7f68]/19" />
-        <div className="absolute inset-y-0 right-[5%] w-[1.35px] bg-[#8c7f68]/16" />
+        <div className="absolute inset-y-0 left-[5%] w-[1.35px] bg-[#8c7f68]/16 dark:bg-[#e5d8c0]/10" />
+        <div className="absolute inset-y-0 left-[22.5%] w-[1.35px] bg-[#8c7f68]/19 dark:bg-[#e5d8c0]/12" />
+        <div className="absolute inset-y-0 right-[22.5%] w-[1.35px] bg-[#8c7f68]/19 dark:bg-[#e5d8c0]/12" />
+        <div className="absolute inset-y-0 right-[5%] w-[1.35px] bg-[#8c7f68]/16 dark:bg-[#e5d8c0]/10" />
       </div>
 
       <div className="relative w-full pt-3 sm:pt-2 md:pt-0">
         <div className="@container relative w-[124%] -ml-[12%] sm:w-[112%] sm:-ml-[6%] md:ml-0 md:w-full">
           <div
-            className="pointer-events-none absolute inset-x-[18%] top-[15.5%] z-0 h-[1.35px] bg-[#8c7f68]/20"
+            className="pointer-events-none absolute inset-x-[18%] top-[15.5%] z-0 h-[1.35px] bg-[#8c7f68]/20 dark:bg-[#e5d8c0]/12"
             aria-hidden="true"
           />
 
           <div
-            className="pointer-events-none absolute inset-x-[12%] top-[24%] z-[5] h-[28%] rounded-full blur-2xl"
+            className="pointer-events-none absolute inset-x-[12%] top-[24%] z-[5] h-[28%] rounded-full blur-2xl dark:hidden"
             style={{
               background:
                 "radial-gradient(ellipse 68% 58% at 50% 62%, rgba(252, 232, 186, 0.68) 0%, rgba(246, 224, 178, 0.36) 46%, rgba(246, 240, 228, 0) 78%)",
+            }}
+            aria-hidden="true"
+          />
+
+          <div
+            className="pointer-events-none absolute inset-x-[12%] top-[20%] z-[5] hidden h-[32%] rounded-full blur-3xl dark:block"
+            style={{
+              background:
+                "radial-gradient(ellipse 64% 56% at 50% 56%, rgba(248, 206, 126, 0.22) 0%, rgba(66, 133, 244, 0.12) 48%, rgba(19, 18, 16, 0) 78%)",
             }}
             aria-hidden="true"
           />
@@ -142,10 +151,19 @@ export function HeroSection() {
           </div>
 
           <div
-            className="pointer-events-none absolute inset-x-[16%] top-[36%] z-[15] h-[14%]"
+            className="pointer-events-none absolute inset-x-[16%] top-[36%] z-[15] h-[14%] dark:hidden"
             style={{
               background:
                 "linear-gradient(to top, rgba(248, 238, 214, 0.42) 0%, rgba(248, 238, 214, 0.14) 55%, rgba(248, 238, 214, 0) 100%)",
+            }}
+            aria-hidden="true"
+          />
+
+          <div
+            className="pointer-events-none absolute inset-x-[16%] top-[36%] z-[15] hidden h-[14%] dark:block"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(19, 18, 16, 0.62) 0%, rgba(19, 18, 16, 0.22) 55%, rgba(19, 18, 16, 0) 100%)",
             }}
             aria-hidden="true"
           />
@@ -157,7 +175,17 @@ export function HeroSection() {
             height={803}
             priority
             sizes="(max-width: 640px) 124vw, (max-width: 768px) 112vw, 100vw"
-            className="relative z-20 block h-auto w-full select-none pointer-events-none"
+            className="pointer-events-none relative z-20 block h-auto w-full select-none dark:hidden"
+          />
+
+          <Image
+            src="/images/hbtu-sketch-v3-dark.png"
+            alt="Harcourt Butler Technical University Mukhya Bhawan architectural elevation sketch in dark mode"
+            width={1564}
+            height={803}
+            priority
+            sizes="(max-width: 640px) 124vw, (max-width: 768px) 112vw, 100vw"
+            className="pointer-events-none relative z-20 hidden h-auto w-full select-none dark:block"
           />
         </div>
       </div>

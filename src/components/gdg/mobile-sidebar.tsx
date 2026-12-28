@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/sidebar";
 import { GdgLogo } from "@/components/gdg/gdg-logo";
 import { JoinChapterButton } from "@/components/gdg/join-chapter-button";
+import { ThemeToggle } from "@/components/gdg/theme-toggle";
 import { NAV_ITEMS } from "@/lib/navigation";
 
 export function MobileSidebar() {
@@ -89,6 +90,7 @@ export function MobileSidebar() {
       <SidebarSeparator className="mx-0 bg-sidebar-border" />
 
       <SidebarFooter className="gap-3 bg-sidebar p-5">
+        <ThemeToggle showLabel className="w-full" />
         <JoinChapterButton
           onClick={handleNavigate}
           className="w-full py-2.5 text-center"
