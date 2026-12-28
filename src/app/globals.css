@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-libre-baskerville), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-libre-baskerville), Georgia, serif;
+
+  --color-gdg-blue: #4285f4;
+  --color-gdg-red: #ea4335;
+  --color-gdg-yellow: #fbbc05;
+  --color-gdg-green: #34a853;
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  /* Warm architectural drafting-paper palette matching HBTU sketchback */
+  --background: #f6f0e4;
+  --foreground: #1e1c19;
+  --card: #f9f5ec;
+  --card-foreground: #1e1c19;
+  --popover: #f9f5ec;
+  --popover-foreground: #1e1c19;
+  --primary: #1e1c19;
+  --primary-foreground: #f6f0e4;
+  --secondary: #ede5d4;
+  --secondary-foreground: #1e1c19;
+  --muted: #eee7d7;
+  --muted-foreground: #665f54;
+  --accent: #ebe2cf;
+  --accent-foreground: #1e1c19;
+  --destructive: #d93025;
+  --border: #dcd4c3;
+  --input: #dcd4c3;
+  --ring: #4285f4;
+  --radius: 0.25rem;
+
+  /* Themed shadcn Sidebar tokens */
+  --sidebar: #f8f3e8;
+  --sidebar-foreground: #1e1c19;
+  --sidebar-primary: #1e1c19;
+  --sidebar-primary-foreground: #f8f3e8;
+  --sidebar-accent: #ece4d2;
+  --sidebar-accent-foreground: #1e1c19;
+  --sidebar-border: #dcd4c3;
+  --sidebar-ring: #4285f4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    @apply font-sans;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle architectural drafting-paper grid overlay */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(130, 118, 96, 0.115) 1.35px, transparent 1.35px),
+    linear-gradient(to bottom, rgba(130, 118, 96, 0.115) 1.35px, transparent 1.35px);
+  background-size: 96px 96px;
+}
+
+/* React Bits StarBorder gliding border animations */
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.animate-star-movement-bottom {
+  animation: star-movement-bottom var(--star-speed, 5s) linear infinite alternate;
+}
+
+.animate-star-movement-top {
+  animation: star-movement-top var(--star-speed, 5s) linear infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-movement-bottom,
+  .animate-star-movement-top {
+    animation: none;
+  }
+}
+
+/* Signature 4-color rectangular Google border for JOIN CHAPTER */
+.gdg-gradient-border {
+  position: relative;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(
+      90deg,
+      #4285f4 0%,
+      #4285f4 24%,
+      #ea4335 46%,
+      #fbbc05 74%,
+      #34a853 100%
+    )
+    border-box;
+  border: 1.5px solid transparent;
+}
+
+.gdg-gradient-border:hover {
+  background:
+    linear-gradient(#f1eadb, #f1eadb) padding-box,
+    linear-gradient(
+      90deg,
+      #4285f4 0%,
+      #4285f4 24%,
+      #ea4335 46%,
+      #fbbc05 74%,
+      #34a853 100%
+    )
+    border-box;
+}
+
+/* Subtle warm sunlit parchment glow + golden-cream horizon wash behind the hero GDG monogram */
+.hero-warm-glow {
+  background:
+    radial-gradient(
+      ellipse 58% 36% at 50% 42%,
+      rgba(250, 228, 178, 0.56) 0%,
+      rgba(248, 232, 194, 0.34) 40%,
+      rgba(246, 240, 228, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 52% 46% at 50% 28%,
+      rgba(255, 250, 236, 0.85) 0%,
+      rgba(252, 240, 212, 0.42) 44%,
+      rgba(246, 240, 228, 0) 80%
+    ),
+    radial-gradient(
+      ellipse 90% 75% at 50% 42%,
+      rgba(255, 252, 242, 0) 56%,
+      rgba(188, 168, 136, 0.14) 100%
+    );
+}
+
+/* Monumental 3D serif faces with directional front-top lighting for the hero G D G letters */
+.gdg-face-blue {
+  background: linear-gradient(
+    165deg,
+    #66a3ff 0%,
+    #4587f5 36%,
+    #3475e4 74%,
+    #2861c7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gdg-face-red {
+  background: linear-gradient(
+    165deg,
+    #f97062 0%,
+    #ec4738 36%,
+    #d93728 74%,
+    #bf2a1d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gdg-face-green {
+  background: linear-gradient(
+    165deg,
+    #54ca73 0%,
+    #36ab55 36%,
+    #2a9546 74%,
+    #1f7e38 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
