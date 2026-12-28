@@ -38,6 +38,7 @@ export type PagesContext<Params extends Record<string, string | string[]> = Reco
   env: Env;
   params: Params;
   next: () => Promise<Response>;
+  waitUntil: (promise: Promise<unknown>) => void;
 };
 
 export function json(

@@ -15,18 +15,25 @@ const icons = {
 
 type SocialLinksProps = {
   readonly compact?: boolean;
+  readonly fullWidth?: boolean;
   readonly className?: string;
   readonly onClick?: () => void;
 };
 
-export function SocialLinks({ compact, className, onClick }: SocialLinksProps) {
+export function SocialLinks({ compact, fullWidth, className, onClick }: SocialLinksProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <div
       role="group"
       aria-label="GDG HBTU social links"
-      className={cn(styles.links, compact && styles.compact, open && styles.open, className)}
+      className={cn(
+        styles.links,
+        compact && styles.compact,
+        fullWidth && styles.fullWidth,
+        open && styles.open,
+        className
+      )}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") setOpen(true); }}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") setOpen(false); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}

@@ -92,8 +92,9 @@ export function MobileSidebar() {
       <SidebarFooter className="gap-3 bg-sidebar p-5">
         <ThemeToggle showLabel className="w-full" />
         <SocialLinks
+          fullWidth
           onClick={handleNavigate}
-          className="mx-auto"
+          className="w-full"
         />
         <p className="text-[10.5px] leading-relaxed tracking-[0.04em] text-muted-foreground">
           Harcourt Butler Technical University

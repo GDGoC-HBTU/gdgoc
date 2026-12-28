@@ -1,7 +1,6 @@
 import { SOCIALS } from "@/lib/socials";
 import Link from "next/link";
 import { GdgLogo } from "@/components/gdg/gdg-logo";
-import { SocialLinks } from "@/components/gdg/social-links";
 
 type FooterLink =
   | { readonly label: string; readonly href: string; readonly external: true }
@@ -57,9 +56,6 @@ export function SiteFooter() {
               students to learn, share knowledge, and build projects using
               Google technologies.
             </p>
-            <div className="pt-1">
-              <SocialLinks />
-            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">

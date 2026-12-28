@@ -40,6 +40,10 @@
 
 .compact{--tile:44px;--space:2px}
 .compact .prompt{font-size:10px;letter-spacing:.19em;line-height:1.35}
+.fullWidth{--tile:48px;--space:3px;width:100%}
+.fullWidth::before{inset:var(--space)}
+.fullWidth .social{flex:1;width:auto}
+.fullWidth .prompt{font-size:11px;letter-spacing:.18em;line-height:1.4}
 @media(hover:none){
   .prompt span{display:none}
   .prompt::before{content:"Tap"}
