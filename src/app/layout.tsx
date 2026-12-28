@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     "Google Developer Group on Campus — Harcourt Butler Technical University, Kanpur.",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("gdg-hbtu-theme");if(t!=="light"){document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("gdg-hbtu-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${libreBaskerville.variable} dark h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${libreBaskerville.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />

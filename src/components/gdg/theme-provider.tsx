@@ -23,14 +23,33 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { readonly children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    const initial: Theme =
-      stored === "light" || stored === "dark" ? stored : "dark";
-    setThemeState(initial);
-    document.documentElement.classList.toggle("dark", initial === "dark");
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const resolve = (): Theme => {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (stored === "light" || stored === "dark") return stored;
+      return mq.matches ? "dark" : "light";
+    };
+
+    const sync = () => {
+      const next = resolve();
+      setThemeState(next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+    };
+
+    sync();
+
+    const onChange = () => {
+      const stored = window.localStorage.getItem(STORAGE_KEY);
+      if (stored !== "light" && stored !== "dark") {
+        sync();
+      }
+    };
+
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const setTheme = useCallback((next: Theme) => {
