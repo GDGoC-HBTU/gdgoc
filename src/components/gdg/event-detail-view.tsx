@@ -57,10 +57,10 @@ export function EventDetailView({ event }: EventDetailViewProps) {
 
   return (
     <article className="mx-auto max-w-[1200px] px-6 py-10 sm:px-10 lg:px-14 lg:py-16">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#dfd7c7] pb-5">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#dfd7c7] pb-5 dark:border-[#2a2620]">
         <Link
           href="/events"
-          className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-[#5c554b] uppercase transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+          className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-[#5c554b] uppercase transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] dark:text-[#9e9587] dark:hover:text-[#f3ede0]"
         >
           <ArrowLeft className="size-3.5" />
           <span>Back to All Events</span>
@@ -72,7 +72,7 @@ export function EventDetailView({ event }: EventDetailViewProps) {
             style={{ backgroundColor: event.accentColor }}
             aria-hidden="true"
           />
-          <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] text-[#7a7265] uppercase">
+          <span className="font-mono text-[11.5px] font-semibold tracking-[0.12em] text-[#7a7265] uppercase dark:text-[#9e9587]">
             {event.season} · {event.type}
           </span>
         </div>
@@ -80,7 +80,7 @@ export function EventDetailView({ event }: EventDetailViewProps) {
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-7">
-          <h1 className="font-serif text-[30px] font-bold leading-[1.16] tracking-[-0.015em] text-[#1e1c19] sm:text-[38px] lg:text-[42px]">
+          <h1 className="font-serif text-[30px] font-bold leading-[1.16] tracking-[-0.015em] text-[#1e1c19] sm:text-[38px] lg:text-[42px] dark:text-[#f3ede0]">
             {event.name}
           </h1>
 
@@ -90,19 +90,19 @@ export function EventDetailView({ event }: EventDetailViewProps) {
               return (
                 <div
                   key={item.label}
-                  className="flex items-start gap-3 rounded-[4px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-3.5"
+                  className="flex items-start gap-3 rounded-[4px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-3.5 dark:border-[#2e2a24] dark:bg-[#1b1916]"
                 >
                   <span
-                    className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-[3px] border border-[#e3dccb] bg-[#f3ecde] text-[#1e1c19]"
+                    className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-[3px] border border-[#e3dccb] bg-[#f3ecde] text-[#1e1c19] dark:border-[#36312a] dark:bg-[#24211c] dark:text-[#f3ede0]"
                     aria-hidden="true"
                   >
                     <Icon className="size-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+                    <div className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
                       {item.label}
                     </div>
-                    <div className="mt-0.5 text-[13.5px] font-semibold leading-snug text-[#1e1c19]">
+                    <div className="mt-0.5 text-[13.5px] font-semibold leading-snug text-[#1e1c19] dark:text-[#f3ede0]">
                       {item.value}
                     </div>
                   </div>
@@ -111,19 +111,19 @@ export function EventDetailView({ event }: EventDetailViewProps) {
             })}
           </div>
 
-          <section className="mt-8 border-t border-[#dfd7c7] pt-7">
+          <section className="mt-8 border-t border-[#dfd7c7] pt-7 dark:border-[#2a2620]">
             <div className="mb-3 flex items-center gap-2">
               <span
                 className="size-1.5 rounded-full"
                 style={{ backgroundColor: event.accentColor }}
                 aria-hidden="true"
               />
-              <h2 className="font-mono text-[11.5px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+              <h2 className="font-mono text-[11.5px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
                 About the Event
               </h2>
             </div>
 
-            <div className="space-y-4 text-[15px] leading-[1.8] text-[#453f37] sm:text-[15.5px]">
+            <div className="space-y-4 text-[15px] leading-[1.8] text-[#453f37] sm:text-[15.5px] dark:text-[#cfc7b8]">
               {paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -135,7 +135,7 @@ export function EventDetailView({ event }: EventDetailViewProps) {
               href={event.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[3px] bg-[#1e1c19] px-5 py-3 text-[12px] font-semibold tracking-[0.12em] text-[#f6f0e4] uppercase transition-colors hover:bg-[#312d28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f6f0e4]"
+              className="inline-flex items-center gap-2 rounded-[3px] bg-[#1e1c19] px-5 py-3 text-[12px] font-semibold tracking-[0.12em] text-[#f6f0e4] uppercase transition-colors hover:bg-[#312d28] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f6f0e4] dark:bg-[#f3ede0] dark:text-[#131210] dark:hover:bg-[#e3dac7] dark:focus-visible:ring-offset-[#131210]"
             >
               <span>Register</span>
               <ArrowUpRight className="size-4" />
@@ -144,13 +144,13 @@ export function EventDetailView({ event }: EventDetailViewProps) {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-[6px] border border-[#dcd4c3] bg-[#f9f5ec] p-2.5 shadow-[0_14px_34px_rgba(38,30,18,0.08)]">
+          <div className="overflow-hidden rounded-[6px] border border-[#dcd4c3] bg-[#f9f5ec] p-2.5 shadow-[0_14px_34px_rgba(38,30,18,0.08)] dark:border-[#2e2a24] dark:bg-[#1b1916] dark:shadow-[0_16px_38px_rgba(0,0,0,0.45)]">
             <div
               className="mb-2.5 h-[3px] w-full rounded-full"
               style={{ backgroundColor: event.accentColor }}
               aria-hidden="true"
             />
-            <div className="overflow-hidden rounded-[4px] bg-[#ede5d4]/55">
+            <div className="overflow-hidden rounded-[4px] bg-[#ede5d4]/55 dark:bg-[#131210]">
               <img
                 src={event.image}
                 alt={`${event.name} — GDG HBTU`}

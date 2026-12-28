@@ -25,7 +25,7 @@ export function MediaSection() {
     <section
       id="media"
       aria-labelledby="media-heading"
-      className="w-full scroll-mt-20 border-b border-[#dfd7c7] py-16 lg:py-24"
+      className="w-full scroll-mt-20 border-b border-[#dfd7c7] py-16 lg:py-24 dark:border-[#2a2620]"
     >
       <div className="mx-auto mb-6 flex max-w-[1360px] flex-col justify-between gap-4 px-6 sm:flex-row sm:items-end sm:px-10 lg:px-14">
         <div>
@@ -34,24 +34,24 @@ export function MediaSection() {
               className="size-2 rounded-full bg-[#34a853]"
               aria-hidden="true"
             />
-            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
               04 / MEDIA
             </span>
           </div>
           <h2
             id="media-heading"
-            className="text-[26px] font-bold tracking-[-0.01em] text-[#1e1c19] sm:text-[32px]"
+            className="text-[26px] font-bold tracking-[-0.01em] text-[#1e1c19] sm:text-[32px] dark:text-[#f3ede0]"
           >
             Moments from Campus
           </h2>
-          <p className="mt-1 text-[13px] text-[#665f54]">
+          <p className="mt-1 text-[13px] text-[#665f54] dark:text-[#9e9587]">
             Drag, swipe horizontally, or tap any frame to expand.
           </p>
         </div>
 
         <Link
           href="/media"
-          className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-2 text-[11.5px] font-semibold tracking-[0.1em] text-[#1e1c19] uppercase transition-colors hover:bg-[#ede5d4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+          className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-2 text-[11.5px] font-semibold tracking-[0.1em] text-[#1e1c19] uppercase transition-colors hover:bg-[#ede5d4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#f3ede0] dark:hover:bg-[#26221d]"
         >
           <span>View All Media</span>
           <ArrowUpRight className="size-3.5" />

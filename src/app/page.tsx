@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <SiteShell>
       <HeroSection />
-      <div className="drafting-grid w-full bg-[#f6f0e4]">
+      <div className="drafting-grid w-full bg-[#f6f0e4] dark:bg-[#131210]">
         <AboutSection />
         <EventsSection />
         <TeamSection />
