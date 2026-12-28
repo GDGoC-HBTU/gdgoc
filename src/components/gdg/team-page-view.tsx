@@ -3,7 +3,8 @@
 import Link from "next/link";
 import ProfileCard from "@/components/ProfileCard";
 import { useTheme } from "@/components/gdg/theme-provider";
-import { TEAM_CATEGORIES, type TeamCategoryId } from "@/lib/site-data";
+import { type TeamCategoryId } from "@/lib/site-data";
+import { useLiveTeam } from "@/lib/live-data";
 import { cn } from "@/lib/utils";
 
 function extractHandle(url: string): string {
@@ -13,7 +14,8 @@ function extractHandle(url: string): string {
 
 export function TeamPageView({ group }: { group: TeamCategoryId }) {
   const { isDark } = useTheme();
-  const active = TEAM_CATEGORIES.find((category) => category.id === group);
+  const categories = useLiveTeam();
+  const active = categories.find((category) => category.id === group);
   if (!active) return null;
 
   return (
@@ -40,7 +42,7 @@ export function TeamPageView({ group }: { group: TeamCategoryId }) {
           aria-label="Team groups"
           className="mt-6 flex flex-wrap items-center gap-2.5"
         >
-          {TEAM_CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const isSelected = group === category.id;
             return (
               <Link

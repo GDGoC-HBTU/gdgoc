@@ -1,0 +1,12 @@
+name = "gdghbtu"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-28"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gdghbtu-db"
+database_id = "fd83a623-5568-43e8-b3d5-cc5274f37d46"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "gdghbtu-media"

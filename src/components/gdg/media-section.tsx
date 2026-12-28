@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { MEDIA_ITEMS } from "@/lib/site-data";
+import { useLiveMedia } from "@/lib/live-data";
 
 const FlexCarousel = dynamic(
   () => import("@/components/ui/FlexCarousel"),
@@ -20,6 +20,7 @@ const FlexCarousel = dynamic(
 
 export function MediaSection() {
   const isMobile = useIsMobile();
+  const mediaItems = useLiveMedia();
 
   return (
     <section
@@ -60,8 +61,8 @@ export function MediaSection() {
 
       <div className="relative h-[400px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]">
         <FlexCarousel
-          key={isMobile ? "mobile" : "desktop"}
-          items={MEDIA_ITEMS}
+          key={`${isMobile ? "mobile" : "desktop"}-${mediaItems.length}`}
+          items={mediaItems}
           preset={isMobile ? "arch" : "liquid"}
           intro="rise"
           fit={isMobile ? "square" : "natural"}

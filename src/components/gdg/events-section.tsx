@@ -1,10 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
   AccordionGallery,
   type AccordionGalleryItem,
 } from "@/components/ui/accordion-gallery";
-import { GDG_EVENTS, getEventHref, type GdgEvent } from "@/lib/events";
+import { getEventHref, type GdgEvent } from "@/lib/events";
+import { useLiveEvents } from "@/lib/live-data";
 
 function toGalleryItem(event: GdgEvent): AccordionGalleryItem {
   return {
@@ -21,12 +24,10 @@ function toGalleryItem(event: GdgEvent): AccordionGalleryItem {
   };
 }
 
-const FEATURED_EVENTS: readonly AccordionGalleryItem[] = GDG_EVENTS.slice(
-  0,
-  6
-).map(toGalleryItem);
-
 export function EventsSection() {
+  const events = useLiveEvents();
+  const featuredEvents = events.slice(0, 6).map(toGalleryItem);
+
   return (
     <section
       id="events"
@@ -62,7 +63,7 @@ export function EventsSection() {
       </div>
 
       <AccordionGallery
-        items={FEATURED_EVENTS}
+        items={featuredEvents}
         defaultIndex={0}
         grayscale={true}
         trigger="hover"

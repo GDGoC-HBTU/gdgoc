@@ -1,17 +1,17 @@
 "use client";
 
 import Masonry, { type MasonryItem } from "@/components/Masonry";
-import { MEDIA_ITEMS } from "@/lib/site-data";
-
-const MASONRY_ITEMS: readonly MasonryItem[] = MEDIA_ITEMS.map((item, index) => ({
-  id: `media-${index + 1}`,
-  img: item.src,
-  title: item.title,
-  description: item.subtitle,
-  alt: item.alt,
-}));
+import { useLiveMedia } from "@/lib/live-data";
 
 export function MediaPageView() {
+  const mediaItems = useLiveMedia();
+  const masonryItems: readonly MasonryItem[] = mediaItems.map((item, index) => ({
+    id: item.id ?? `media-${index + 1}`,
+    img: item.src,
+    title: item.title,
+    description: item.subtitle,
+    alt: item.alt,
+  }));
   return (
     <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
       <div className="mb-10 border-b border-[#dfd7c7] pb-8 dark:border-[#2a2620]">
@@ -34,7 +34,8 @@ export function MediaPageView() {
       </div>
 
       <Masonry
-        items={MASONRY_ITEMS}
+        key={masonryItems.length}
+        items={masonryItems}
         columns="auto"
         columnWidth={280}
         gap={16}

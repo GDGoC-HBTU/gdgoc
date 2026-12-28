@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, User } from "lucide-react";
-import { TEAM_CATEGORIES, type TeamCategoryId } from "@/lib/site-data";
+import { type TeamCategoryId } from "@/lib/site-data";
+import { useLiveTeam } from "@/lib/live-data";
 import { cn } from "@/lib/utils";
 
 function LinkedInIcon() {
@@ -22,12 +23,13 @@ function LinkedInIcon() {
 }
 
 export function TeamSection() {
+  const categories = useLiveTeam();
   const [activeCategoryId, setActiveCategoryId] =
     useState<TeamCategoryId>("members");
 
   const activeCategory =
-    TEAM_CATEGORIES.find((category) => category.id === activeCategoryId) ??
-    TEAM_CATEGORIES[0];
+    categories.find((category) => category.id === activeCategoryId) ??
+    categories[0];
 
   return (
     <section
@@ -72,7 +74,7 @@ export function TeamSection() {
         aria-label="Team categories"
         className="mb-8 flex flex-wrap items-center gap-2.5"
       >
-        {TEAM_CATEGORIES.map((category) => {
+        {categories.map((category) => {
           const isSelected = category.id === activeCategoryId;
           return (
             <button

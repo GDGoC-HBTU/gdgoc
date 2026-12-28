@@ -5,10 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ChromaGrid, { type ChromaGridItem } from "@/components/ChromaGrid";
 import { useTheme } from "@/components/gdg/theme-provider";
 import {
-  GDG_EVENTS,
   getEventHref,
   isUpcomingEvent,
 } from "@/lib/events";
+import { useLiveEvents } from "@/lib/live-data";
 import { cn } from "@/lib/utils";
 
 type EventsFilter = "all" | "upcoming" | "previous";
@@ -17,14 +17,15 @@ const EVENTS_PER_PAGE = 15;
 
 export function EventsPageView() {
   const { isDark } = useTheme();
+  const events = useLiveEvents();
   const [filter, setFilter] = useState<EventsFilter>("all");
   const [page, setPage] = useState(1);
 
-  const upcomingEvents = GDG_EVENTS.filter((event) => isUpcomingEvent(event));
-  const previousEvents = GDG_EVENTS.filter((event) => !isUpcomingEvent(event));
+  const upcomingEvents = events.filter((event) => isUpcomingEvent(event));
+  const previousEvents = events.filter((event) => !isUpcomingEvent(event));
 
   const filterTabs = [
-    { id: "all", label: `All (${GDG_EVENTS.length})` },
+    { id: "all", label: `All (${events.length})` },
     { id: "upcoming", label: `Upcoming (${upcomingEvents.length})` },
     { id: "previous", label: `Previous (${previousEvents.length})` },
   ] as const satisfies readonly {
@@ -34,7 +35,7 @@ export function EventsPageView() {
 
   const filteredEvents =
     filter === "all"
-      ? GDG_EVENTS
+      ? events
       : filter === "upcoming"
         ? upcomingEvents
         : previousEvents;

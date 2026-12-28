@@ -42,3 +42,10 @@ next-env.d.ts
 
 # local assets and direction
 .local
+
+# cloudflare wrangler local state and secrets
+.dev.vars
+.wrangler/
+
+# generated agent hints
+AGENTS.md

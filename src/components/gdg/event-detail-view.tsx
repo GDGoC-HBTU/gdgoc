@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -8,12 +10,15 @@ import {
   Users,
 } from "lucide-react";
 import { getEventActions, type GdgEvent } from "@/lib/events";
+import { useLiveEvent } from "@/lib/live-data";
 
 type EventDetailViewProps = {
   readonly event: GdgEvent;
 };
 
-export function EventDetailView({ event }: EventDetailViewProps) {
+export function EventDetailView({ event: initialEvent }: EventDetailViewProps) {
+  const { event: liveEvent } = useLiveEvent(initialEvent.slug, initialEvent);
+  const event = liveEvent ?? initialEvent;
   const actions = getEventActions(event);
   const details = event.details;
   const paragraphs =
