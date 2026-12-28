@@ -1,4 +1,5 @@
 import { useId } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 type GdgLogoProps = {
@@ -14,8 +15,8 @@ export function GdgLogo({ className }: GdgLogoProps) {
   const yellowGradId = `gdg-yellow-${uid}`;
 
   return (
-    <a
-      href="#top"
+    <Link
+      href="/"
       className={cn(
         "group inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] rounded-sm",
         className
@@ -132,6 +133,6 @@ export function GdgLogo({ className }: GdgLogoProps) {
           HBTU - KANPUR
         </span>
       </span>
-    </a>
+    </Link>
   );
 }

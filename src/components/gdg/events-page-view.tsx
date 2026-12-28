@@ -1,0 +1,113 @@
+"use client";
+
+import { useState } from "react";
+import ChromaGrid, { type ChromaGridItem } from "@/components/ChromaGrid";
+import { GDG_EVENTS, type EventSeason } from "@/lib/site-data";
+import { cn } from "@/lib/utils";
+
+type EventsFilter = "all" | EventSeason;
+
+const FILTER_TABS = [
+  { id: "all", label: `All Events (${GDG_EVENTS.length})` },
+  {
+    id: "2026",
+    label: `2026 (${GDG_EVENTS.filter((e) => e.season === "2026").length})`,
+  },
+  {
+    id: "2025",
+    label: `2025 (${GDG_EVENTS.filter((e) => e.season === "2025").length})`,
+  },
+  {
+    id: "2024",
+    label: `2024 (${GDG_EVENTS.filter((e) => e.season === "2024").length})`,
+  },
+] as const satisfies readonly {
+  readonly id: EventsFilter;
+  readonly label: string;
+}[];
+
+export function EventsPageView() {
+  const [filter, setFilter] = useState<EventsFilter>("all");
+
+  const filteredEvents =
+    filter === "all"
+      ? GDG_EVENTS
+      : GDG_EVENTS.filter((event) => event.season === filter);
+
+  const items: ChromaGridItem[] = filteredEvents.map((event) => ({
+    image: event.image,
+    title: event.title,
+    subtitle: `${event.type} · ${event.date}`,
+    accent: event.accentColor,
+    url: event.href,
+    alt: `${event.title} — GDG HBTU`,
+  }));
+
+  return (
+    <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
+      <div className="mb-10 flex flex-col justify-between gap-6 border-b border-[#dfd7c7] pb-8 sm:flex-row sm:items-end">
+        <div>
+          <div className="mb-2 flex items-center gap-2.5">
+            <span
+              className="size-2 rounded-full bg-[#ea4335]"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+              GDG HBTU · EVENTS ARCHIVE
+            </span>
+          </div>
+          <h1 className="font-serif text-[32px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[42px]">
+            All Events
+          </h1>
+          <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#5c554b]">
+            Workshops, national hackathons, study jams, and tech conferences
+            hosted by Google Developer Group on Campus, HBTU Kanpur.
+          </p>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Filter events by season"
+          className="inline-flex w-fit flex-wrap items-center gap-1.5 rounded-[4px] border border-[#dcd4c3] bg-[#f9f5ec] p-1"
+        >
+          {FILTER_TABS.map((tab) => {
+            const isSelected = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setFilter(tab.id)}
+                className={cn(
+                  "rounded-[2px] px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.06em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]",
+                  isSelected
+                    ? "bg-[#1e1c19] text-[#f6f0e4]"
+                    : "text-[#5c554b] hover:bg-[#ede5d4] hover:text-[#1e1c19]"
+                )}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <ChromaGrid
+        key={filter}
+        items={items}
+        columns={3}
+        minCardWidth={260}
+        gap={20}
+        radius={320}
+        grayscale={0.45}
+        dim={0.08}
+        glow={0.65}
+        borderGlow={1}
+        aspectRatio="4 / 3"
+        cardRadius={12}
+        theme="light"
+      />
+    </section>
+  );
+}

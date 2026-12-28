@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { MEDIA_ITEMS } from "@/lib/site-data";
@@ -48,15 +49,13 @@ export function MediaSection() {
           </p>
         </div>
 
-        <a
-          href="https://drive.google.com/drive/folders/1vz4k7YgQVgBWBUWzepOWn48dt42bErm3"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#dcd4c3] bg-[#f9f5ec] px-3.5 py-2 text-[11.5px] font-semibold tracking-[0.1em] text-[#1e1c19] uppercase transition-colors hover:bg-[#ede5d4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+        <Link
+          href="/media"
+          className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-2 text-[11.5px] font-semibold tracking-[0.1em] text-[#1e1c19] uppercase transition-colors hover:bg-[#ede5d4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
         >
-          <span>Full Drive Archive</span>
+          <span>View All Media</span>
           <ArrowUpRight className="size-3.5" />
-        </a>
+        </Link>
       </div>
 
       <div className="relative h-[400px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]">

@@ -1,14 +1,18 @@
 "use client";
 
 import { Fragment } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { GdgLogo } from "@/components/gdg/gdg-logo";
 import { JoinChapterButton } from "@/components/gdg/join-chapter-button";
 import { NAV_ITEMS } from "@/lib/navigation";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const { toggleSidebar, openMobile } = useSidebar();
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#dfd7c7] bg-[#f6f0e4]/95 backdrop-blur-xs">
@@ -19,24 +23,34 @@ export function SiteHeader() {
           aria-label="Primary navigation"
           className="hidden items-center gap-4 md:flex lg:gap-5"
         >
-          {NAV_ITEMS.map((item, index) => (
-            <Fragment key={item.id}>
-              {index > 0 ? (
-                <span
-                  className="select-none text-[10px] text-[#b8ae9c]"
-                  aria-hidden="true"
+          {NAV_ITEMS.map((item, index) => {
+            const isActive =
+              item.href !== "/#about" && pathname === item.href;
+            return (
+              <Fragment key={item.id}>
+                {index > 0 ? (
+                  <span
+                    className="select-none text-[10px] text-[#b8ae9c]"
+                    aria-hidden="true"
+                  >
+                    •
+                  </span>
+                ) : null}
+                <Link
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "rounded-xs px-1 py-0.5 text-[12px] font-medium tracking-[0.11em] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]",
+                    isActive
+                      ? "font-semibold text-[#4285f4]"
+                      : "text-[#2a2723] hover:text-[#4285f4]"
+                  )}
                 >
-                  •
-                </span>
-              ) : null}
-              <a
-                href={item.href}
-                className="text-[12px] font-medium tracking-[0.11em] text-[#2a2723] transition-colors duration-150 hover:text-[#4285f4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] rounded-xs px-1 py-0.5"
-              >
-                {item.label}
-              </a>
-            </Fragment>
-          ))}
+                  {item.label}
+                </Link>
+              </Fragment>
+            );
+          })}
         </nav>
 
         <div className="hidden md:block">

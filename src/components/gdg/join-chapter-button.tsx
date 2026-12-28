@@ -11,7 +11,7 @@ export function JoinChapterButton({
 }: JoinChapterButtonProps) {
   return (
     <StarBorder
-      href="#contact"
+      href="/#contact"
       onClick={onClick}
       speed="4.2s"
       thickness={2.7}

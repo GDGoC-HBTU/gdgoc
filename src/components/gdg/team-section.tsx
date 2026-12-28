@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { User } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, User } from "lucide-react";
 import { TEAM_CATEGORIES, type TeamCategoryId } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -34,22 +35,32 @@ export function TeamSection() {
       aria-labelledby="team-heading"
       className="mx-auto max-w-[1360px] scroll-mt-20 border-b border-[#dfd7c7] px-6 py-16 sm:px-10 lg:px-14 lg:py-24"
     >
-      <div className="mb-7">
-        <div className="mb-2 flex items-center gap-2.5">
-          <span
-            className="size-2 rounded-full bg-[#fbbc05]"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
-            03 / TEAM
-          </span>
+      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <div className="mb-2 flex items-center gap-2.5">
+            <span
+              className="size-2 rounded-full bg-[#fbbc05]"
+              aria-hidden="true"
+            />
+            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+              03 / TEAM
+            </span>
+          </div>
+          <h2
+            id="team-heading"
+            className="text-[28px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[34px]"
+          >
+            Meet the Team
+          </h2>
         </div>
-        <h2
-          id="team-heading"
-          className="text-[28px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[34px]"
+
+        <Link
+          href="/team"
+          className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[#dcd4c3] bg-[#f9f5ec] px-4 py-2 text-[11.5px] font-semibold tracking-[0.1em] text-[#1e1c19] uppercase transition-colors hover:bg-[#ede5d4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
         >
-          Meet the Team
-        </h2>
+          <span>View Full Team</span>
+          <ArrowUpRight className="size-3.5" />
+        </Link>
       </div>
 
       <div

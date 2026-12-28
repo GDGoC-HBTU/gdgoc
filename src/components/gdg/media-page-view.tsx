@@ -1,0 +1,52 @@
+"use client";
+
+import Masonry, { type MasonryItem } from "@/components/Masonry";
+import { MEDIA_ITEMS } from "@/lib/site-data";
+
+const MASONRY_ITEMS: readonly MasonryItem[] = MEDIA_ITEMS.map((item, index) => ({
+  id: `media-${index + 1}`,
+  img: item.src,
+  title: item.title,
+  description: item.subtitle,
+  alt: item.alt,
+}));
+
+export function MediaPageView() {
+  return (
+    <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
+      <div className="mb-10 border-b border-[#dfd7c7] pb-8">
+        <div className="mb-2 flex items-center gap-2.5">
+          <span
+            className="size-2 rounded-full bg-[#34a853]"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase">
+            GDG HBTU · MEDIA GALLERY
+          </span>
+        </div>
+        <h1 className="font-serif text-[32px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[42px]">
+          Moments from Campus
+        </h1>
+        <p className="mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[#5c554b]">
+          Click any photo to open the lightbox, or drag tiles to rearrange the
+          gallery.
+        </p>
+      </div>
+
+      <Masonry
+        items={MASONRY_ITEMS}
+        columns="auto"
+        columnWidth={280}
+        gap={16}
+        radius={10}
+        animateFrom="bottom"
+        stagger={0.04}
+        blurToFocus={true}
+        hoverEffect="zoom"
+        captions="hover"
+        lightbox={true}
+        draggable={true}
+      />
+    </section>
+  );
+}

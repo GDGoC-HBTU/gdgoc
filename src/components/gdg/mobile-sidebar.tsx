@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
 import {
   Sidebar,
@@ -67,7 +68,7 @@ export function MobileSidebar() {
                 <SidebarMenuItem key={item.id}>
                   <SidebarMenuButton
                     size="lg"
-                    render={<a href={item.href} onClick={handleNavigate} />}
+                    render={<Link href={item.href} onClick={handleNavigate} />}
                     className="h-11 rounded-[2px] border border-transparent px-3 text-[12px] font-semibold tracking-[0.14em] text-foreground transition-colors hover:border-sidebar-border hover:bg-card"
                   >
                     <span

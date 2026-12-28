@@ -1,14 +1,15 @@
+import Link from "next/link";
 import { GdgLogo } from "@/components/gdg/gdg-logo";
 import { JoinChapterButton } from "@/components/gdg/join-chapter-button";
+
+type FooterLink =
+  | { readonly label: string; readonly href: string; readonly external: true }
+  | { readonly label: string; readonly href: string; readonly external?: false };
 
 type FooterColumn = {
   readonly title: string;
   readonly barColor: string;
-  readonly links: readonly {
-    readonly label: string;
-    readonly href: string;
-    readonly external?: boolean;
-  }[];
+  readonly links: readonly FooterLink[];
 };
 
 const FOOTER_COLUMNS = [
@@ -16,7 +17,7 @@ const FOOTER_COLUMNS = [
     title: "About",
     barColor: "#fbbc05",
     links: [
-      { label: "About Us", href: "#about" },
+      { label: "About Us", href: "/#about" },
       { label: "HBTU", href: "https://hbtu.ac.in/", external: true },
     ],
   },
@@ -24,14 +25,14 @@ const FOOTER_COLUMNS = [
     title: "Events",
     barColor: "#34a853",
     links: [
-      { label: "Past Events", href: "#events" },
-      { label: "Media Gallery", href: "#media" },
+      { label: "All Events", href: "/events" },
+      { label: "Media Gallery", href: "/media" },
     ],
   },
   {
     title: "Team",
     barColor: "#ea4335",
-    links: [{ label: "Our Team", href: "#team" }],
+    links: [{ label: "Our Team", href: "/team" }],
   },
   {
     title: "Contact",
@@ -85,22 +86,23 @@ export function SiteFooter() {
                 <ul className="space-y-2.5">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <a
-                        href={link.href}
-                        target={
-                          "external" in link && link.external
-                            ? "_blank"
-                            : undefined
-                        }
-                        rel={
-                          "external" in link && link.external
-                            ? "noreferrer"
-                            : undefined
-                        }
-                        className="text-[13.5px] font-medium text-[#5c554b] transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] rounded-xs"
-                      >
-                        {link.label}
-                      </a>
+                      {"external" in link && link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="rounded-xs text-[13.5px] font-medium text-[#5c554b] transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="rounded-xs text-[13.5px] font-medium text-[#5c554b] transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
