@@ -60,6 +60,12 @@ export function TeamPageView({ group }: { group: TeamCategoryId }) {
               </Link>
             );
           })}
+          <Link
+            href="/team/archive"
+            className="rounded-full border border-[#d6cdbb] bg-[#f9f5ec] px-4 py-2 text-[13px] font-semibold text-[#1e1c19] transition-colors hover:border-[#b8ae9c] hover:bg-[#efe8d8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] sm:ml-auto dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#f3ede0] dark:hover:border-[#494238] dark:hover:bg-[#24211c]"
+          >
+            Past Teams →
+          </Link>
         </nav>
       </div>
 
