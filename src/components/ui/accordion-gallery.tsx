@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -162,16 +163,27 @@ export function AccordionGallery({
 
               {item.href ? (
                 <div className="mt-4">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(event) => event.stopPropagation()}
-                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#f6f0e4]/30 bg-[#f6f0e4]/12 px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#faf6ee] uppercase backdrop-blur-xs transition-colors hover:bg-[#f6f0e4] hover:text-[#1e1c19]"
-                  >
-                    <span>Event Details</span>
-                    <ArrowUpRight className="size-3.5" />
-                  </a>
+                  {item.href.startsWith("/") ? (
+                    <Link
+                      href={item.href}
+                      onClick={(event) => event.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#f6f0e4]/30 bg-[#f6f0e4]/12 px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#faf6ee] uppercase backdrop-blur-xs transition-colors hover:bg-[#f6f0e4] hover:text-[#1e1c19]"
+                    >
+                      <span>Event Details</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={(event) => event.stopPropagation()}
+                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#f6f0e4]/30 bg-[#f6f0e4]/12 px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#faf6ee] uppercase backdrop-blur-xs transition-colors hover:bg-[#f6f0e4] hover:text-[#1e1c19]"
+                    >
+                      <span>Event Details</span>
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  )}
                 </div>
               ) : null}
             </div>

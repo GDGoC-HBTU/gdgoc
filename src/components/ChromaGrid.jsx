@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import Link from 'next/link';
 import './ChromaGrid.css';
 
 const THEMES = {
@@ -255,18 +256,31 @@ export const ChromaGrid = ({
               <span className="chroma-card-glow" aria-hidden="true" />
             </>
           );
+          const isInternal = typeof item.url === 'string' && item.url.startsWith('/');
           return item.url ? (
-            <a
-              key={key}
-              className="chroma-card"
-              data-chroma-area=""
-              style={cardStyle}
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {body}
-            </a>
+            isInternal ? (
+              <Link
+                key={key}
+                className="chroma-card"
+                data-chroma-area=""
+                style={cardStyle}
+                href={item.url}
+              >
+                {body}
+              </Link>
+            ) : (
+              <a
+                key={key}
+                className="chroma-card"
+                data-chroma-area=""
+                style={cardStyle}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {body}
+              </a>
+            )
           ) : (
             <article key={key} className="chroma-card" data-chroma-area="" style={cardStyle}>
               {body}

@@ -4,20 +4,20 @@ import {
   AccordionGallery,
   type AccordionGalleryItem,
 } from "@/components/ui/accordion-gallery";
-import { GDG_EVENTS } from "@/lib/site-data";
+import { GDG_EVENTS, getEventHref } from "@/lib/events";
 
 const FEATURED_EVENTS: readonly AccordionGalleryItem[] = GDG_EVENTS.filter(
   (event) => event.season === "2026"
 ).map((event) => ({
-  id: event.id,
+  id: event.slug,
   image: event.image,
-  label: event.title,
+  label: event.name,
   subtitle: event.type,
   meta: event.date,
-  description: event.description,
-  href: event.href,
+  description: event.about,
+  href: getEventHref(event.slug),
   accentColor: event.accentColor,
-  alt: `${event.title} — GDG HBTU`,
+  alt: `${event.name} — GDG HBTU`,
 }));
 
 export function EventsSection() {

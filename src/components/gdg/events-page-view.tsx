@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ChromaGrid, { type ChromaGridItem } from "@/components/ChromaGrid";
-import { GDG_EVENTS, type EventSeason } from "@/lib/site-data";
+import { GDG_EVENTS, getEventHref, type EventSeason } from "@/lib/events";
 import { cn } from "@/lib/utils";
 
 type EventsFilter = "all" | EventSeason;
@@ -36,11 +36,11 @@ export function EventsPageView() {
 
   const items: ChromaGridItem[] = filteredEvents.map((event) => ({
     image: event.image,
-    title: event.title,
+    title: event.name,
     subtitle: `${event.type} · ${event.date}`,
     accent: event.accentColor,
-    url: event.href,
-    alt: `${event.title} — GDG HBTU`,
+    url: getEventHref(event.slug),
+    alt: `${event.name} — GDG HBTU`,
   }));
 
   return (
