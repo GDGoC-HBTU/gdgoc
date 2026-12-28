@@ -1,5 +1,3 @@
-import { SOCIALS } from "@/lib/socials";
-
 export type EventSeason = "Coming soon" | "2027" | "2026" | "2025" | "2024";
 
 export type EventDetail = {
@@ -14,17 +12,21 @@ export type GdgEvent = {
   readonly slug: string;
   readonly name: string;
   readonly date: string;
+  readonly isoDate?: string;
   readonly image: string;
-  readonly about: string;
-  readonly link: string;
-  readonly registrationLabel?: string;
   readonly poster?: boolean;
-  readonly registration?: "details" | "both";
+  readonly about: string;
+  readonly link?: string;
   readonly instagramPost?: string;
   readonly season: EventSeason;
   readonly type: string;
   readonly accentColor: string;
   readonly details?: EventDetail;
+};
+
+export type EventAction = {
+  readonly href: string;
+  readonly label: string;
 };
 
 export const GDG_EVENTS = [
@@ -33,14 +35,15 @@ export const GDG_EVENTS = [
     poster: true,
     name: "IICPC Codefest 2027",
     date: "Jan 31, 2027",
-    image: "/images/events/iicpc-codefest-2027.png",
-    about: "Registration is open for IICPC Codefest 2027. Take the prelims on campus at HBTU Kanpur.",
+    isoDate: "2027-01-31",
+    image: "/images/events/iicpc-codefest-2027.webp",
+    about:
+      "Registration is open for IICPC Codefest 2027. Take the prelims on campus at HBTU Kanpur.",
     link: "https://codefest.iicpc.com/register",
-    registration: "both",
     instagramPost: "https://www.instagram.com/p/DhS6WvsTXm0/",
     season: "2027",
     type: "Prelims",
-    accentColor: "#f76614",
+    accentColor: "#4285f4",
     details: {
       schedule: "Stage 01 · Prelims · January 31, 2027",
       venue: "HBTU Kanpur · External Centre",
@@ -57,16 +60,16 @@ export const GDG_EVENTS = [
     slug: "craft-n-code-up",
     name: "Craft N Code – Uttar Pradesh State Qualifier",
     date: "Jan 10, 2027 · 11:59 PM IST",
-    image: "/images/events/craft-n-code-up.png",
+    isoDate: "2027-01-10",
+    image: "/images/events/craft-n-code-up.webp",
     poster: true,
-    about: "Teams of 2–4 students from colleges in Uttar Pradesh can compete for a place in the national finals.",
+    about:
+      "Teams of 2–4 students from colleges in Uttar Pradesh can compete for a place in the national finals.",
     link: "https://unstop.com/hackathons/craft-n-code-up-d3-2026-tech-fest-iiit-bhubaneswar-international-institute-of-information-technology-iiit-bhu-1730325",
-    registration: "both",
-    registrationLabel: "Register Now",
     instagramPost: "https://www.instagram.com/d3fest.iiitbh/p/DhcZO63xkap/",
     season: "2027",
     type: "Qualifier",
-    accentColor: "#ff8500",
+    accentColor: "#fbbc05",
     details: {
       schedule: "Register and submit by January 10, 2027 at 11:59 PM IST",
       venue: "Online prelims · Finals at IIIT Bhubaneswar, Odisha",
@@ -86,8 +89,8 @@ export const GDG_EVENTS = [
     date: "Coming soon",
     image: "/images/events/zenith.webp",
     poster: true,
-    about: "Join HBTU alumni online to hear about the decisions and work behind their achievements.",
-    link: "https://www.instagram.com/gdg.hbtu/p/DhdR6Ikzm3i/",
+    about:
+      "Join HBTU alumni online to hear about the decisions and work behind their achievements.",
     instagramPost: "https://www.instagram.com/gdg.hbtu/p/DhdR6Ikzm3i/",
     season: "Coming soon",
     type: "Alumni Series",
@@ -105,9 +108,9 @@ export const GDG_EVENTS = [
   {
     slug: "devfest-kanpur-2026",
     instagramPost: "https://www.instagram.com/p/Dg9fVsuE_6V/",
-    registration: "details",
     name: "DevFest Kanpur 2026",
     date: "Nov 22, 2026",
+    isoDate: "2026-11-22",
     image: "/images/events/devfest-kanpur-2026.webp",
     about:
       "Google Developer Groups' flagship full-day tech conference at Shatabdi Bhawan, HBTU West Campus — organized by GDG HBTU × GDG Kanpur with TNP Cell, HBTU.",
@@ -132,7 +135,8 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DcG62yGT34A/",
     name: "IndiaMART Connect: Agentic AI & Hands-on Workshop",
     date: "Aug 18, 2026",
-    image: "/images/events/agentic-ai-indiamart.jpeg",
+    isoDate: "2026-08-18",
+    image: "/images/events/agentic-ai-indiamart.webp",
     about:
       "Hands-on workshop on Agentic AI, Generative AI, LLMs, and Voice AI led by Sandeep Garg & Anurag Upadhyay (IndiaMART InterMESH Ltd.) at Chemical Dept., HBTU.",
     link: "https://lnkd.in/dR_u8kYY",
@@ -155,6 +159,7 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DaFdis3zy3P/",
     name: "ICPC and Beyond 2026",
     date: "Jun 28, 2026",
+    isoDate: "2026-06-28",
     image: "/images/events/icpc-and-beyond-2026.webp",
     about:
       "Interactive competitive programming & Codeforces roadmap session with 3× ICPC Regionalists (AIR 60) — covering ICPC format, team selection, preparation, and live Q&A.",
@@ -178,7 +183,8 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DZfreBWTpMp/",
     name: "GDG HBTU Summer Bootcamp 2026",
     date: "Jun 14, 2026",
-    image: "/images/events/summer-bootcamp-2026.jpeg",
+    isoDate: "2026-06-14",
+    image: "/images/events/summer-bootcamp-2026.webp",
     about:
       "Multi-week learning initiative across Product Management, Backend Development, Competitive Programming & DSA, Artificial Intelligence, and DevOps & Cloud Computing.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -201,7 +207,8 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/reel/DXBKy-Hyucg/",
     name: "Framework 1.0 – Flutter Kanpur × GDG HBTU",
     date: "Dec 29, 2025",
-    image: "/images/events/framework-1-0.jpeg",
+    isoDate: "2025-12-29",
+    image: "/images/events/framework-1-0.webp",
     about:
       "GDG on Campus HBTU partnered with Flutter Kanpur for Framework 1.0, bringing developers together for cross-platform innovation and tech sessions.",
     link: "https://konfhub.com/framework",
@@ -224,6 +231,7 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DQpR0ymE5qH/",
     name: "KodeKlash'25 – A National Level Hackathon!",
     date: "Nov 14, 2025",
+    isoDate: "2025-11-14",
     image: "/images/events/kodeklash.webp",
     about:
       "National-level hackathon organized by GDG on Campus HBTU, challenging student teams to build and pitch software prototypes.",
@@ -246,6 +254,7 @@ export const GDG_EVENTS = [
     slug: "ui-mayhem-2025",
     name: "UI Mayhem",
     date: "Nov 05, 2025",
+    isoDate: "2025-11-05",
     image: "/images/events/gdg-default-event.webp",
     about: "UI-focused hackathon emphasizing design and user experience.",
     link: "https://forms.gle/BPZaZ1i2huzAkYqm9",
@@ -257,6 +266,7 @@ export const GDG_EVENTS = [
     slug: "unlocking-lightning-25",
     name: "Unlocking Lightning'25 – Insights for the Future",
     date: "Oct 15, 2025",
+    isoDate: "2025-10-15",
     image: "/images/events/gdg-default-event.webp",
     about: "Informational session focused on future tech insights.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -268,6 +278,7 @@ export const GDG_EVENTS = [
     slug: "wrap-up-tech-talk-2025",
     name: "Wrap-up Event – Speaker Session / Tech Talk",
     date: "May 20, 2025",
+    isoDate: "2025-05-20",
     image: "/images/events/gdg-default-event.webp",
     about: "Speaker session concluding an event series.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -280,6 +291,7 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DGD68V2Tub6/",
     name: "Techathon 2.0",
     date: "Feb 22, 2025",
+    isoDate: "2025-02-22",
     image: "/images/events/gdg-default-event.webp",
     about: "Second edition of the Techathon hackathon.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -291,6 +303,7 @@ export const GDG_EVENTS = [
     slug: "tech-winter-break-2024",
     name: "Tech Winter Break – GDG on Campus HBTU",
     date: "Dec 30, 2024",
+    isoDate: "2024-12-30",
     image: "/images/events/gdg-default-event.webp",
     about: "Winter study group and collaborative learning event.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -303,6 +316,7 @@ export const GDG_EVENTS = [
     instagramPost: "https://www.instagram.com/p/DCCjGODT9Ir/",
     name: "Protocol-Py",
     date: "Nov 12, 2024",
+    isoDate: "2024-11-12",
     image: "/images/events/gdg-default-event.webp",
     about: "Python-focused workshop under GDG on Campus HBTU.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -314,6 +328,7 @@ export const GDG_EVENTS = [
     slug: "mini-hackathon-2024",
     name: "Mini Hackathon",
     date: "Oct 05, 2024",
+    isoDate: "2024-10-05",
     image: "/images/events/gdg-default-event.webp",
     about: "Compact hackathon designed for fast-paced innovation.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -325,6 +340,7 @@ export const GDG_EVENTS = [
     slug: "build-with-ai-2024",
     name: "Build With AI – Workshop",
     date: "Oct 05, 2024",
+    isoDate: "2024-10-05",
     image: "/images/events/gdg-default-event.webp",
     about: "AI-focused hands-on workshop.",
     link: "https://gdg.community.dev/gdg-on-campus-harcourt-butler-technical-university-kanpur-india/",
@@ -336,6 +352,7 @@ export const GDG_EVENTS = [
     slug: "club-info-session-2024-25",
     name: "Club Info Session and Expectations for 2024–25",
     date: "Sep 14, 2024",
+    isoDate: "2024-09-14",
     image: "/images/events/gdg-default-event.webp",
     about:
       "Introduction to club activities and expectations for the academic year.",
@@ -346,6 +363,20 @@ export const GDG_EVENTS = [
   },
 ] as const satisfies readonly GdgEvent[];
 
+export function getTodayIsoDate(now = new Date()): string {
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function isUpcomingEvent(event: GdgEvent, todayIso = getTodayIsoDate()): boolean {
+  if (!event.isoDate) {
+    return true;
+  }
+  return event.isoDate >= todayIso;
+}
+
 export function getEventHref(slug: string): string {
   return `/events/${slug}`;
 }
@@ -354,13 +385,16 @@ export function getEventBySlug(slug: string): GdgEvent | undefined {
   return GDG_EVENTS.find((event) => event.slug === slug);
 }
 
-export function getEventActions(event: GdgEvent, placement: "card" | "details") {
-  const instagram = event.instagramPost
-    ? { href: event.instagramPost, label: "View Post" }
-    : { href: SOCIALS.find((social) => social.brand === "instagram")!.href, label: "GDG Instagram" };
+export function getEventActions(event: GdgEvent): readonly EventAction[] {
+  const actions: EventAction[] = [];
 
-  if (event.registration === "both" || event.registration === placement) {
-    return [{ href: event.link, label: event.registrationLabel ?? "Register" }, instagram];
+  if (event.link && event.link !== event.instagramPost) {
+    actions.push({ href: event.link, label: "Register" });
   }
-  return [instagram];
+
+  if (event.instagramPost) {
+    actions.push({ href: event.instagramPost, label: "View Post" });
+  }
+
+  return actions;
 }

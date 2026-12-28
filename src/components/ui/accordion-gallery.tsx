@@ -82,7 +82,7 @@ export function AccordionGallery({
                 : "h-[68px] border-[#dcd4c3] md:h-full md:flex-1 dark:border-[#2e2a24]"
             )}
           >
-            <div className={item.poster && isActive ? "relative min-h-0 flex-1 bg-white" : "absolute inset-0"}>
+            <div className={item.poster && isActive ? "relative min-h-0 flex-1 bg-[#f9f5ec] dark:bg-[#1b1916]" : "absolute inset-0"}>
               <Image
                 src={item.image}
                 alt={item.alt ?? item.label}
@@ -202,7 +202,7 @@ export function AccordionGallery({
                       onClick={(event) => event.stopPropagation()}
                       className="relative inline-flex items-center gap-1 rounded-[2px] bg-[#f6f0e4] px-3 py-1.5 text-[11px] font-semibold uppercase text-[#1e1c19] hover:bg-white"
                     >
-                      Register Now <ArrowUpRight className="size-3.5" />
+                      Register <ArrowUpRight className="size-3.5" />
                     </a>
                   )}
                 </div>

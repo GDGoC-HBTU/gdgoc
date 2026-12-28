@@ -139,43 +139,6 @@
   background-size: 96px 96px;
 }
 
-@keyframes star-movement-bottom {
-  0% {
-    transform: translate(0%, 0%);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(-100%, 0%);
-    opacity: 0;
-  }
-}
-
-@keyframes star-movement-top {
-  0% {
-    transform: translate(0%, 0%);
-    opacity: 1;
-  }
-  100% {
-    transform: translate(100%, 0%);
-    opacity: 0;
-  }
-}
-
-.animate-star-movement-bottom {
-  animation: star-movement-bottom var(--star-speed, 5s) linear infinite alternate;
-}
-
-.animate-star-movement-top {
-  animation: star-movement-top var(--star-speed, 5s) linear infinite alternate;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-star-movement-bottom,
-  .animate-star-movement-top {
-    animation: none;
-  }
-}
-
 .gdg-gradient-border {
   position: relative;
   background:
@@ -299,4 +262,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+  html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+    animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+  html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+    clip-path: var(--magicui-theme-vt-clip-from);
 }

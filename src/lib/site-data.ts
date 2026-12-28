@@ -16,31 +16,31 @@ export type MediaCarouselItem = {
 
 export const MEDIA_ITEMS = [
   {
-    src: "/images/media/19.jpeg",
+    src: "/images/media/19.webp",
     alt: "GDG HBTU team members in matching hoodies in front of the auditorium stage",
     title: "The GDG HBTU Team",
     subtitle: "DevFest Kanpur 2026",
   },
   {
-    src: "/images/media/20.jpeg",
+    src: "/images/media/20.webp",
     alt: "Two organisers watching a talk together from the auditorium aisle",
     title: "Behind the Scenes",
     subtitle: "DevFest Kanpur 2026",
   },
   {
-    src: "/images/media/22.jpeg",
+    src: "/images/media/22.webp",
     alt: "Five participants posing in front of the KodeKalesh banner, with an inset of their event ticket",
     title: "Hackathon Team",
     subtitle: "KodeKalesh 2025",
   },
   {
-    src: "/images/media/21.jpeg",
+    src: "/images/media/21.webp",
     alt: "A speaker sharing three takeaways about reviewing AI-generated code",
     title: "Session Takeaways",
     subtitle: "DevFest Kanpur 2026",
   },
   {
-    src: "/images/media/23.jpeg",
+    src: "/images/media/23.webp",
     alt: "A GDG HBTU organiser and the audience watching a presentation on predictable failures",
     title: "From the Audience",
     subtitle: "DevFest Kanpur 2026",

@@ -14,7 +14,7 @@ type EventDetailViewProps = {
 };
 
 export function EventDetailView({ event }: EventDetailViewProps) {
-  const actions = getEventActions(event, "details");
+  const actions = getEventActions(event);
   const details = event.details;
   const paragraphs =
     details?.description && details.description.length > 0
@@ -131,8 +131,9 @@ export function EventDetailView({ event }: EventDetailViewProps) {
             </div>
           </section>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {actions.map((action) => (
+          {actions.length > 0 ? (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {actions.map((action) => (
                 <a
                   key={action.href}
                   href={action.href}
@@ -143,8 +144,9 @@ export function EventDetailView({ event }: EventDetailViewProps) {
                   <span>{action.label}</span>
                   <ArrowUpRight className="size-4" />
                 </a>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : null}
         </div>
 
         <div className="lg:col-span-5">

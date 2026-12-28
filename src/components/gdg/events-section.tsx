@@ -4,23 +4,30 @@ import {
   AccordionGallery,
   type AccordionGalleryItem,
 } from "@/components/ui/accordion-gallery";
-import { GDG_EVENTS, getEventHref } from "@/lib/events";
+import { GDG_EVENTS, getEventHref, type GdgEvent } from "@/lib/events";
 
-const FEATURED_EVENTS: readonly AccordionGalleryItem[] = GDG_EVENTS.filter(
-  (event) => ["Coming soon", "2027", "2026"].includes(event.season)
-).map((event) => ({
-  id: event.slug,
-  image: event.image,
-  poster: "poster" in event && event.poster,
-  label: event.name,
-  subtitle: event.type,
-  meta: event.date.split(" · ")[0],
-  description: event.about,
-  href: getEventHref(event.slug),
-  registerHref: "registration" in event && event.registration === "both" ? event.link : undefined,
-  accentColor: event.accentColor,
-  alt: `${event.name} — GDG HBTU`,
-}));
+function toGalleryItem(event: GdgEvent): AccordionGalleryItem {
+  const hasDistinctRegisterLink =
+    Boolean(event.link) && event.link !== event.instagramPost;
+  return {
+    id: event.slug,
+    image: event.image,
+    poster: event.poster,
+    label: event.name,
+    subtitle: event.type,
+    meta: event.date.split(" · ")[0],
+    description: event.about,
+    href: getEventHref(event.slug),
+    registerHref: hasDistinctRegisterLink ? event.link : undefined,
+    accentColor: event.accentColor,
+    alt: `${event.name} — GDG HBTU`,
+  };
+}
+
+const FEATURED_EVENTS: readonly AccordionGalleryItem[] = GDG_EVENTS.slice(
+  0,
+  6
+).map(toGalleryItem);
 
 export function EventsSection() {
   return (

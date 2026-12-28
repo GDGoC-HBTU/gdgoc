@@ -101,31 +101,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#dcd4c3] pt-7 sm:flex-row sm:items-center dark:border-[#2a2620]">
+        <div className="mt-14 border-t border-[#dcd4c3] pt-7 dark:border-[#2a2620]">
           <p className="text-[12.5px] tracking-[0.02em] text-[#665f54] dark:text-[#9e9587]">
             Google Developer Groups On Campus &bull; Harcourt Butler Technical
             University, Kanpur
           </p>
-
-          <div className="flex items-center gap-2.5">
-            <a
-              href="https://www.linkedin.com/company/gdghbtu/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GDG HBTU on LinkedIn"
-              className="inline-flex size-9 items-center justify-center rounded-[4px] border border-[#d6cdbb] bg-[#f9f5ec] text-[#2a2620] transition-colors hover:border-[#0a66c2] hover:bg-[#0a66c2] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#e5ded0] dark:hover:border-[#0a66c2] dark:hover:bg-[#0a66c2] dark:hover:text-white"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
     </footer>

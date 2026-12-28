@@ -38,7 +38,7 @@ export function TeamSection() {
       <div className="relative mb-7 flex flex-col justify-between gap-4 pb-[min(23vw,310px)] sm:flex-row sm:items-end">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-x-6 -top-16 bottom-0 -z-10 bg-[url('/images/team-background.jpg')] bg-size-[100%_auto] bg-bottom bg-no-repeat opacity-35 [mask-image:linear-gradient(to_top,transparent,black_18%,black_40%,transparent_92%)] sm:-inset-x-10 lg:-inset-x-14 lg:-top-24 dark:opacity-25"
+          className="pointer-events-none absolute -inset-x-6 -top-16 bottom-0 -z-10 bg-[url('/images/team-background.webp')] bg-size-[100%_auto] bg-bottom bg-no-repeat opacity-35 [mask-image:linear-gradient(to_top,transparent,black_18%,black_40%,transparent_92%)] sm:-inset-x-10 lg:-inset-x-14 lg:-top-24 dark:opacity-25"
         />
         <div>
           <div className="mb-2 flex items-center gap-2.5">

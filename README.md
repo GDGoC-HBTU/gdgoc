@@ -25,8 +25,8 @@ Google Developer Groups on Campus at Harcourt Butler Technical University, Kanpu
 
 ---
 
-Website made with ❤️ 
-Made by [Tanmay Goel BS'29](https://www.linkedin.com/in/goeltanmay442/)
-Made by [Samit Shukla CSE'29](https://www.linkedin.com/in/samits009/)
-Made by [Divyansh Shukla IT'29](https://www.linkedin.com/in/itsdivyanshuno/)
-MAde by [Abhinav Rajput CSE'29](https://www.linkedin.com/in/abhinav-rajput-77b733377/)
+Made by:
+- [Tanmay Goel BS'29](https://www.linkedin.com/in/goeltanmay442/)
+- [Samit Shukla CSE'29](https://www.linkedin.com/in/samits009/)
+- [Divyansh Shukla IT'29](https://www.linkedin.com/in/itsdivyanshuno/)
+- [Abhinav Rajput CSE'29](https://www.linkedin.com/in/abhinav-rajput-77b733377/)
