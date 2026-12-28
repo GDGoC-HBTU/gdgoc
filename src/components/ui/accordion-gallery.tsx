@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 export type AccordionGalleryItem = {
@@ -17,7 +16,6 @@ export type AccordionGalleryItem = {
   readonly accentColor?: string;
   readonly alt?: string;
   readonly poster?: boolean;
-  readonly registerHref?: string;
 };
 
 type AccordionGalleryProps = {
@@ -35,8 +33,18 @@ export function AccordionGallery({
   trigger = "hover",
   className,
 }: AccordionGalleryProps) {
+  const router = useRouter();
   const safeDefault = Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1));
   const [activeIndex, setActiveIndex] = useState<number>(safeDefault);
+
+  const navigateToItem = (item: AccordionGalleryItem) => {
+    if (!item.href) return;
+    if (item.href.startsWith("/")) {
+      router.push(item.href);
+    } else {
+      window.open(item.href, "_blank", "noopener,noreferrer");
+    }
+  };
 
   return (
     <div
@@ -57,7 +65,13 @@ export function AccordionGallery({
             role="button"
             tabIndex={0}
             aria-expanded={isActive}
-            onClick={() => setActiveIndex(index)}
+            onClick={() => {
+              if (isActive && item.href) {
+                navigateToItem(item);
+                return;
+              }
+              setActiveIndex(index);
+            }}
             onMouseEnter={
               trigger === "hover" ? () => setActiveIndex(index) : undefined
             }
@@ -66,6 +80,10 @@ export function AccordionGallery({
               if (event.target !== event.currentTarget) return;
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
+                if (isActive && item.href) {
+                  navigateToItem(item);
+                  return;
+                }
                 setActiveIndex(index);
               }
             }}
@@ -168,44 +186,6 @@ export function AccordionGallery({
                 <p className="mt-1.5 max-w-[46ch] text-[13px] leading-relaxed text-[#e5ddd0]/90 sm:text-[13.5px]">
                   {item.description}
                 </p>
-              ) : null}
-
-              {item.href ? (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.href.startsWith("/") ? (
-                    <Link
-                      href={item.href}
-                      onClick={(event) => event.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#f6f0e4]/30 bg-[#f6f0e4]/12 px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#faf6ee] uppercase transition-colors hover:bg-[#f6f0e4] hover:text-[#1e1c19]"
-                    >
-                      {item.poster && isActive && <span aria-hidden="true" className="absolute inset-0" />}
-                      <span>Event Details</span>
-                      <ArrowUpRight className="size-3.5" />
-                    </Link>
-                  ) : (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(event) => event.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-[#f6f0e4]/30 bg-[#f6f0e4]/12 px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#faf6ee] uppercase backdrop-blur-xs transition-colors hover:bg-[#f6f0e4] hover:text-[#1e1c19]"
-                    >
-                      <span>Event Details</span>
-                      <ArrowUpRight className="size-3.5" />
-                    </a>
-                  )}
-                  {isActive && item.registerHref && (
-                    <a
-                      href={item.registerHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(event) => event.stopPropagation()}
-                      className="relative inline-flex items-center gap-1 rounded-[2px] bg-[#f6f0e4] px-3 py-1.5 text-[11px] font-semibold uppercase text-[#1e1c19] hover:bg-white"
-                    >
-                      Register <ArrowUpRight className="size-3.5" />
-                    </a>
-                  )}
-                </div>
               ) : null}
             </div>
           </div>

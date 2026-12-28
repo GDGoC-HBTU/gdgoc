@@ -7,8 +7,6 @@ import {
 import { GDG_EVENTS, getEventHref, type GdgEvent } from "@/lib/events";
 
 function toGalleryItem(event: GdgEvent): AccordionGalleryItem {
-  const hasDistinctRegisterLink =
-    Boolean(event.link) && event.link !== event.instagramPost;
   return {
     id: event.slug,
     image: event.image,
@@ -18,7 +16,6 @@ function toGalleryItem(event: GdgEvent): AccordionGalleryItem {
     meta: event.date.split(" · ")[0],
     description: event.about,
     href: getEventHref(event.slug),
-    registerHref: hasDistinctRegisterLink ? event.link : undefined,
     accentColor: event.accentColor,
     alt: `${event.name} — GDG HBTU`,
   };

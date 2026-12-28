@@ -6,7 +6,6 @@ import ChromaGrid, { type ChromaGridItem } from "@/components/ChromaGrid";
 import { useTheme } from "@/components/gdg/theme-provider";
 import {
   GDG_EVENTS,
-  getEventActions,
   getEventHref,
   isUpcomingEvent,
 } from "@/lib/events";
@@ -58,7 +57,6 @@ export function EventsPageView() {
     subtitle: `${event.type} · ${event.date}`,
     accent: event.accentColor,
     url: getEventHref(event.slug),
-    actions: getEventActions(event),
     alt: `${event.name} — GDG HBTU`,
   }));
 
