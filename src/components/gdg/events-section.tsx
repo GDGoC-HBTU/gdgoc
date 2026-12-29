@@ -6,6 +6,7 @@ import {
   AccordionGallery,
   type AccordionGalleryItem,
 } from "@/components/ui/accordion-gallery";
+import { DraftingLabel } from "@/components/gdg/drafting-label";
 import { getEventHref, type GdgEvent } from "@/lib/events";
 import { useLiveEvents } from "@/lib/live-data";
 
@@ -36,15 +37,7 @@ export function EventsSection() {
     >
       <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <div className="mb-2 flex items-center gap-2.5">
-            <span
-              className="size-2 rounded-full bg-[#ea4335]"
-              aria-hidden="true"
-            />
-            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-              02 / EVENTS
-            </span>
-          </div>
+          <DraftingLabel>EVENTS</DraftingLabel>
           <h2
             id="events-heading"
             className="text-[26px] font-bold tracking-[-0.01em] text-[#1e1c19] sm:text-[32px] dark:text-[#f3ede0]"

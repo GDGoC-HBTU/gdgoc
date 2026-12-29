@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { DraftingLabel } from "@/components/gdg/drafting-label";
 import { useLiveTeamArchive } from "@/lib/live-data";
 import { cn } from "@/lib/utils";
 
@@ -34,14 +34,7 @@ export function TeamArchiveView() {
   if (!active) {
     return (
       <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
-        <Link
-          href="/team"
-          className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-[#5c554b] uppercase hover:text-[#1e1c19] dark:text-[#9e9587] dark:hover:text-[#f3ede0]"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Current Team</span>
-        </Link>
-        <p className="mt-8 text-[15px] text-[#5c554b] dark:text-[#b7aea0]">
+        <p className="text-[15px] text-[#5c554b] dark:text-[#b7aea0]">
           No archived teams yet.
         </p>
       </section>
@@ -51,25 +44,9 @@ export function TeamArchiveView() {
   return (
     <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
       <div className="mb-10 border-b border-[#dfd7c7] pb-8 dark:border-[#2a2620]">
-        <Link
-          href="/team"
-          className="mb-6 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] text-[#5c554b] uppercase transition-colors hover:text-[#1e1c19] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4] dark:text-[#9e9587] dark:hover:text-[#f3ede0]"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Back to Current Team</span>
-        </Link>
-
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <div className="mb-2 flex items-center gap-2.5">
-              <span
-                className="size-2 rounded-full bg-[#fbbc05]"
-                aria-hidden="true"
-              />
-              <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-                GDG HBTU · TEAM ARCHIVE
-              </span>
-            </div>
+            <DraftingLabel>GDG HBTU · TEAM ARCHIVE</DraftingLabel>
             <h1 className="font-serif text-[32px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[42px] dark:text-[#f3ede0]">
               Core Team {formatCohortLabel(active.cohort)}
             </h1>

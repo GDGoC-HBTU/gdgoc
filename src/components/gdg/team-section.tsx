@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, User } from "lucide-react";
+import { DraftingLabel } from "@/components/gdg/drafting-label";
 import { type TeamCategoryId } from "@/lib/site-data";
 import { useLiveTeam } from "@/lib/live-data";
 import { cn } from "@/lib/utils";
@@ -43,15 +44,7 @@ export function TeamSection() {
           className="pointer-events-none absolute -inset-x-6 -top-16 bottom-0 -z-10 bg-[url('/images/team-background.webp')] bg-size-[100%_auto] bg-bottom bg-no-repeat opacity-35 [mask-image:linear-gradient(to_top,transparent,black_18%,black_40%,transparent_92%)] sm:-inset-x-10 lg:-inset-x-14 lg:-top-24 dark:opacity-25"
         />
         <div>
-          <div className="mb-2 flex items-center gap-2.5">
-            <span
-              className="size-2 rounded-full bg-[#fbbc05]"
-              aria-hidden="true"
-            />
-            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-              03 / TEAM
-            </span>
-          </div>
+          <DraftingLabel>TEAM</DraftingLabel>
           <h2
             id="team-heading"
             className="text-[28px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[34px] dark:text-[#f3ede0]"

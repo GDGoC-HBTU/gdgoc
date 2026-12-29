@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Google Developer Group on Campus — Harcourt Butler Technical University, Kanpur.",
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("gdg-hbtu-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("gdg-hbtu-theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(location.pathname==="/"){var l=document.createElement("link");l.rel="preload";l.as="image";l.href=d?"/images/hbtu-sketch-v3-dark.webp":"/images/hbtu-sketch-v3.webp";l.fetchPriority="high";document.head.appendChild(l);}}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

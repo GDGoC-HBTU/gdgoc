@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 type LetterVariant = "blue" | "red" | "green";
 
 type LetterStyleConfig = {
@@ -168,24 +166,24 @@ export function HeroSection() {
             aria-hidden="true"
           />
 
-          <Image
-            src="/images/hbtu-sketch-v3.png"
+          <img
+            src="/images/hbtu-sketch-v3.webp"
             alt="Harcourt Butler Technical University Mukhya Bhawan architectural elevation sketch"
             width={1564}
             height={803}
-            priority
-            sizes="(max-width: 640px) 124vw, (max-width: 768px) 112vw, 100vw"
-            className="pointer-events-none relative z-20 block h-auto w-full select-none dark:hidden"
+            fetchPriority="high"
+            decoding="sync"
+            className="pointer-events-none relative z-20 block aspect-[1564/803] h-auto w-full select-none dark:hidden"
           />
 
-          <Image
-            src="/images/hbtu-sketch-v3-dark.png"
+          <img
+            src="/images/hbtu-sketch-v3-dark.webp"
             alt="Harcourt Butler Technical University Mukhya Bhawan architectural elevation sketch in dark mode"
             width={1564}
             height={803}
-            priority
-            sizes="(max-width: 640px) 124vw, (max-width: 768px) 112vw, 100vw"
-            className="pointer-events-none relative z-20 hidden h-auto w-full select-none dark:block"
+            fetchPriority="high"
+            decoding="sync"
+            className="pointer-events-none relative z-20 hidden aspect-[1564/803] h-auto w-full select-none dark:block"
           />
         </div>
       </div>

@@ -36,6 +36,6 @@ export async function onRequestGet({ env }: PagesContext) {
   return json(
     { cohorts: Array.from(cohortMap.values()) },
     200,
-    { "Cache-Control": "public, max-age=0, must-revalidate" }
+    { "Cache-Control": "public, max-age=0, s-maxage=60, stale-while-revalidate=300" }
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { DraftingLabel } from "@/components/gdg/drafting-label";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLiveMedia } from "@/lib/live-data";
 
@@ -18,9 +20,31 @@ const FlexCarousel = dynamic(
   }
 );
 
+const HOME_CAROUSEL_LIMIT = 18;
+
 export function MediaSection() {
   const isMobile = useIsMobile();
   const mediaItems = useLiveMedia();
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const node = stageRef.current;
+    if (!node || inView) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [inView]);
+
+  const previewItems = mediaItems.slice(0, HOME_CAROUSEL_LIMIT);
 
   return (
     <section
@@ -30,15 +54,7 @@ export function MediaSection() {
     >
       <div className="mx-auto mb-6 flex max-w-[1360px] flex-col justify-between gap-4 px-6 sm:flex-row sm:items-end sm:px-10 lg:px-14">
         <div>
-          <div className="mb-2 flex items-center gap-2.5">
-            <span
-              className="size-2 rounded-full bg-[#34a853]"
-              aria-hidden="true"
-            />
-            <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-              04 / MEDIA
-            </span>
-          </div>
+          <DraftingLabel>MEDIA</DraftingLabel>
           <h2
             id="media-heading"
             className="text-[26px] font-bold tracking-[-0.01em] text-[#1e1c19] sm:text-[32px] dark:text-[#f3ede0]"
@@ -59,24 +75,33 @@ export function MediaSection() {
         </Link>
       </div>
 
-      <div className="relative h-[400px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]">
-        <FlexCarousel
-          key={`${isMobile ? "mobile" : "desktop"}-${mediaItems.length}`}
-          items={mediaItems}
-          preset={isMobile ? "arch" : "liquid"}
-          intro="rise"
-          fit={isMobile ? "square" : "natural"}
-          cardHeight={isMobile ? 0.52 : 0.62}
-          gap={isMobile ? 12 : 16}
-          radius={8}
-          bend={isMobile ? 0.08 : undefined}
-          reach={isMobile ? 0.55 : undefined}
-          dispersion={isMobile ? 0.1 : undefined}
-          squeeze={isMobile ? 0.08 : 0.2}
-          focusOnClick={true}
-          captions={true}
-          captureWheel={false}
-        />
+      <div
+        ref={stageRef}
+        className="relative h-[400px] w-full overflow-hidden sm:h-[580px] lg:h-[640px]"
+      >
+        {inView ? (
+          <FlexCarousel
+            key={`${isMobile ? "mobile" : "desktop"}-${previewItems.length}`}
+            items={previewItems}
+            preset={isMobile ? "arch" : "liquid"}
+            intro="rise"
+            fit={isMobile ? "square" : "natural"}
+            cardHeight={isMobile ? 0.52 : 0.62}
+            gap={isMobile ? 12 : 16}
+            radius={8}
+            bend={isMobile ? 0.08 : undefined}
+            reach={isMobile ? 0.55 : undefined}
+            dispersion={isMobile ? 0.1 : undefined}
+            squeeze={isMobile ? 0.08 : 0.2}
+            focusOnClick={true}
+            captions={true}
+            captureWheel={false}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-[13px] font-medium text-[#7a7265]">
+            Loading media gallery…
+          </div>
+        )}
       </div>
     </section>
   );

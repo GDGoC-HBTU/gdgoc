@@ -1,3 +1,5 @@
+import { DraftingLabel } from "@/components/gdg/drafting-label";
+
 function AboutEcosystemIllustration() {
   return (
     <svg
@@ -213,34 +215,9 @@ export function AboutSection() {
     >
       <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="relative z-10 lg:col-span-6">
-          <div className="relative mb-8 inline-block">
-            <div
-              className="pointer-events-none absolute -inset-x-3 -top-2 h-px bg-[#8c7f68]/35 dark:bg-[#e5d8c0]/22"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -inset-x-3 -bottom-2 h-px bg-[#8c7f68]/35 dark:bg-[#e5d8c0]/22"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -inset-y-4 -left-1 w-px bg-[#8c7f68]/30 dark:bg-[#e5d8c0]/20"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -inset-y-4 -right-1 w-px bg-[#8c7f68]/30 dark:bg-[#e5d8c0]/20"
-              aria-hidden="true"
-            />
-
-            <h2
-              id="about-heading"
-              className="flex items-baseline gap-2.5 px-2 py-0.5 text-[22px] font-bold tracking-[0.06em] text-[#1e1c19] uppercase sm:text-[26px] dark:text-[#f3ede0]"
-            >
-              <span className="font-mono text-[18px] font-semibold text-[#7a7265] sm:text-[20px] dark:text-[#9e9587]">
-                01 /
-              </span>
-              <span>ABOUT GDG HBTU</span>
-            </h2>
-          </div>
+          <DraftingLabel variant="heading" id="about-heading">
+            ABOUT GDG HBTU
+          </DraftingLabel>
 
           <div className="max-w-[54ch] space-y-5 text-[15.5px] leading-[1.78] text-[#2e2a25] sm:text-[16px] dark:text-[#cfc7b8]">
             <p>

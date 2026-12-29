@@ -1,6 +1,7 @@
 "use client";
 
 import Masonry, { type MasonryItem } from "@/components/Masonry";
+import { DraftingLabel } from "@/components/gdg/drafting-label";
 import { useLiveMedia } from "@/lib/live-data";
 
 export function MediaPageView() {
@@ -15,15 +16,7 @@ export function MediaPageView() {
   return (
     <section className="mx-auto max-w-[1360px] px-6 py-14 sm:px-10 lg:px-14 lg:py-20">
       <div className="mb-10 border-b border-[#dfd7c7] pb-8 dark:border-[#2a2620]">
-        <div className="mb-2 flex items-center gap-2.5">
-          <span
-            className="size-2 rounded-full bg-[#34a853]"
-            aria-hidden="true"
-          />
-          <span className="font-mono text-[12px] font-semibold tracking-[0.14em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-            GDG HBTU · MEDIA GALLERY
-          </span>
-        </div>
+        <DraftingLabel>GDG HBTU · MEDIA GALLERY</DraftingLabel>
         <h1 className="font-serif text-[32px] font-bold tracking-[-0.015em] text-[#1e1c19] sm:text-[42px] dark:text-[#f3ede0]">
           Moments from Campus
         </h1>
