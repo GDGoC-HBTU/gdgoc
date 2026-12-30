@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { DraftingLabel } from "@/components/gdg/drafting-label";
@@ -22,10 +21,15 @@ function LinkedInIcon() {
   );
 }
 
-const classYearByCohort: Readonly<Record<string, string>> = {
-  "2024-25": "'26",
-  "2025-26": "'27",
-};
+function formatBranchLabel(branch: string, cohort: string): string {
+  const clean = branch.trim();
+  if (!clean) return "";
+  if (clean.includes("'")) return clean;
+  const match = /^(\d{4})-(\d{2})$/.exec(cohort.trim());
+  if (!match) return clean;
+  const gradYear = Number(match[2]) + 1;
+  return `${clean}'${String(gradYear).padStart(2, "0")}`;
+}
 
 function formatCohortLabel(cohort: string): string {
   return cohort.replace("-", "–");
@@ -80,12 +84,6 @@ export function TeamArchiveView() {
           aria-label="Team years"
           className="mt-6 flex flex-wrap items-center gap-2"
         >
-          <Link
-            href="/team"
-            className="mr-2 py-2 text-[13px] font-semibold text-[#4a443c] hover:underline dark:text-[#b7aea0]"
-          >
-            ← Current Team
-          </Link>
           <TeamYearLinks cohorts={cohorts} selected={active.cohort} />
         </nav>
       </div>
@@ -104,13 +102,24 @@ export function TeamArchiveView() {
 
           const cardImage = (
             <div className="mx-auto mt-3 aspect-square w-3/4 max-w-[220px] overflow-hidden rounded-full bg-[#ede5d4]/55 dark:bg-[#131210]">
-              <img
-                src={member.image}
-                alt={`${member.name} — ${member.role}`}
-                loading="lazy"
-                decoding="async"
-                className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-              />
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={`${member.name} — ${member.role}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              ) : (
+                <div className="flex size-full items-center justify-center font-serif text-[40px] font-bold text-[#7a7265] dark:text-[#9e9587]">
+                  {member.name
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map((part) => part[0]?.toUpperCase() ?? "")
+                    .join("")}
+                </div>
+              )}
             </div>
           );
 
@@ -149,23 +158,32 @@ export function TeamArchiveView() {
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#e5dece] pt-3 dark:border-[#2a2620]">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#7a7265] uppercase dark:text-[#9e9587]">
-                    {member.branch}{classYearByCohort[member.cohort]}
-                  </span>
+                {(() => {
+                  const branchLabel = formatBranchLabel(
+                    member.branch,
+                    member.cohort
+                  );
+                  if (!branchLabel && !member.linkedinHref) return null;
+                  return (
+                    <div className="mt-4 flex items-center justify-between border-t border-[#e5dece] pt-3 dark:border-[#2a2620]">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#7a7265] uppercase dark:text-[#9e9587]">
+                        {branchLabel}
+                      </span>
 
-                  {member.linkedinHref ? (
-                    <a
-                      href={member.linkedinHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${member.name} LinkedIn profile`}
-                      className="inline-flex size-8 items-center justify-center rounded-[4px] bg-[#0a66c2] text-white transition-transform duration-150 hover:scale-105 hover:bg-[#08529c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
-                    >
-                      <LinkedInIcon />
-                    </a>
-                  ) : null}
-                </div>
+                      {member.linkedinHref ? (
+                        <a
+                          href={member.linkedinHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn profile`}
+                          className="inline-flex size-8 items-center justify-center rounded-[4px] bg-[#0a66c2] text-white transition-transform duration-150 hover:scale-105 hover:bg-[#08529c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+                        >
+                          <LinkedInIcon />
+                        </a>
+                      ) : null}
+                    </div>
+                  );
+                })()}
               </div>
             </li>
           );

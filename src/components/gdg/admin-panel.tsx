@@ -10,6 +10,8 @@ import {
 } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
+  Archive,
   ArrowUpRight,
   Calendar,
   Check,
@@ -141,6 +143,34 @@ type MediaFormState = {
   subtitle: string;
   alt: string;
 };
+
+type RolloverLeadDraft = {
+  id: string;
+  name: string;
+  image?: string;
+  accentColor: string;
+  role: string;
+  branch: string;
+};
+
+function suggestNextCohort(cohorts: readonly PastTeamCohort[]): string {
+  let maxStartYear = 0;
+  for (const item of cohorts) {
+    const match = /^(\d{4})-(\d{2})$/.exec(item.cohort.trim());
+    if (match) {
+      maxStartYear = Math.max(maxStartYear, Number(match[1]));
+    }
+  }
+  if (maxStartYear > 0) {
+    const nextStart = maxStartYear + 1;
+    const nextEnd = String((nextStart + 1) % 100).padStart(2, "0");
+    return `${nextStart}-${nextEnd}`;
+  }
+  const now = new Date();
+  const startYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const endYear = String((startYear + 1) % 100).padStart(2, "0");
+  return `${startYear}-${endYear}`;
+}
 
 const EMPTY_MEDIA_FORM: MediaFormState = {
   id: "",
@@ -369,6 +399,7 @@ export function AdminPanel() {
   const [search, setSearch] = useState("");
   const [eventFilter, setEventFilter] = useState<EventFilter>("all");
   const [teamFilter, setTeamFilter] = useState<TeamAdminFilter>("leads");
+  const [archiveCohortFilter, setArchiveCohortFilter] = useState<string>("all");
 
   const [toast, setToast] = useState<{
     type: "ok" | "err";
@@ -397,6 +428,12 @@ export function AdminPanel() {
 
   const [mediaForm, setMediaForm] = useState<MediaFormState>(EMPTY_MEDIA_FORM);
   const [editingMedia, setEditingMedia] = useState(false);
+
+  const [rolloverOpen, setRolloverOpen] = useState(false);
+  const [rolloverCohort, setRolloverCohort] = useState("");
+  const [rolloverAnnouncementUrl, setRolloverAnnouncementUrl] = useState("");
+  const [rolloverConfirmText, setRolloverConfirmText] = useState("");
+  const [rolloverLeads, setRolloverLeads] = useState<RolloverLeadDraft[]>([]);
 
   const notify = useCallback((type: "ok" | "err", text: string) => {
     setToast({ type, text });
@@ -461,6 +498,7 @@ export function AdminPanel() {
     const expireSession = () => {
       void fetch("/api/admin/auth", { method: "DELETE" });
       setDrawerOpen(false);
+      setRolloverOpen(false);
       setToast(null);
       setAuthError("Session expired after 5 minutes of inactivity.");
       setAuthState("locked");
@@ -531,6 +569,7 @@ export function AdminPanel() {
     await fetch("/api/admin/auth", { method: "DELETE" });
     setAuthState("locked");
     setDrawerOpen(false);
+    setRolloverOpen(false);
     setToast(null);
   };
 
@@ -568,17 +607,34 @@ export function AdminPanel() {
     [archiveCohorts]
   );
 
+  const currentLeads = useMemo(
+    () => teamCategories.find((c) => c.id === "leads")?.members ?? [],
+    [teamCategories]
+  );
+
+  const currentNonLeadsCount = useMemo(
+    () =>
+      teamCategories
+        .filter((c) => c.id !== "leads")
+        .reduce((acc, c) => acc + c.members.length, 0),
+    [teamCategories]
+  );
+
   const visibleArchiveMembers = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return allArchiveMembers;
-    return allArchiveMembers.filter(
+    const scoped =
+      archiveCohortFilter === "all"
+        ? allArchiveMembers
+        : allArchiveMembers.filter((m) => m.cohort === archiveCohortFilter);
+    if (!q) return scoped;
+    return scoped.filter(
       (m) =>
         m.name.toLowerCase().includes(q) ||
         m.role.toLowerCase().includes(q) ||
         m.cohort.toLowerCase().includes(q) ||
         m.branch.toLowerCase().includes(q)
     );
-  }, [allArchiveMembers, search]);
+  }, [allArchiveMembers, archiveCohortFilter, search]);
 
   const visibleMembers = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -607,7 +663,11 @@ export function AdminPanel() {
       setEditingEvent(false);
     } else if (tab === "team") {
       if (teamFilter === "archive") {
-        setArchiveForm(EMPTY_ARCHIVE_FORM);
+        const defaultCohort =
+          archiveCohortFilter !== "all"
+            ? archiveCohortFilter
+            : (archiveCohorts[0]?.cohort ?? suggestNextCohort(archiveCohorts));
+        setArchiveForm({ ...EMPTY_ARCHIVE_FORM, cohort: defaultCohort });
         setEditingArchive(false);
       } else {
         setMemberForm({ ...EMPTY_MEMBER_FORM, category: teamFilter });
@@ -618,6 +678,66 @@ export function AdminPanel() {
       setEditingMedia(false);
     }
     setDrawerOpen(true);
+  };
+
+  const openRolloverDrawer = () => {
+    const suggested = suggestNextCohort(archiveCohorts);
+    setRolloverCohort(suggested);
+    setRolloverAnnouncementUrl("");
+    setRolloverConfirmText("");
+    setRolloverLeads(
+      currentLeads.map((lead) => ({
+        id: lead.id,
+        name: lead.name,
+        image: lead.image,
+        accentColor: lead.accentColor,
+        role: lead.subtitle,
+        branch: "",
+      }))
+    );
+    setRolloverOpen(true);
+  };
+
+  const handleArchiveTenure = async (e: FormEvent) => {
+    e.preventDefault();
+    const cohort = rolloverCohort.trim();
+    if (!cohort || rolloverConfirmText.trim() !== cohort) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/admin/team/archive-tenure", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cohort,
+          announcementUrl: rolloverAnnouncementUrl.trim() || null,
+          leadOverrides: rolloverLeads.map((lead) => ({
+            id: lead.id,
+            role: lead.role,
+            branch: lead.branch,
+          })),
+        }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        archivedLeads?: number;
+        deletedNonLeads?: number;
+      };
+      if (!res.ok) {
+        throw new Error(data.error ?? "Failed to archive current team");
+      }
+      setRolloverOpen(false);
+      await loadAll();
+      setTeamFilter("archive");
+      setArchiveCohortFilter(cohort);
+      notify(
+        "ok",
+        `Archived ${data.archivedLeads ?? rolloverLeads.length} leads into ${cohort} and cleared ${data.deletedNonLeads ?? 0} non-lead members`
+      );
+    } catch (err) {
+      notify("err", err instanceof Error ? err.message : "Archive failed");
+    } finally {
+      setBusy(false);
+    }
   };
 
   const handleUpload = async (
@@ -1243,20 +1363,41 @@ export function AdminPanel() {
           ) : null}
         </div>
 
-        <button
-          type="button"
-          onClick={openNewDrawer}
-          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-[#1e1c19] px-4 py-2.5 text-[12px] font-semibold tracking-[0.1em] text-[#f6f0e4] uppercase transition-colors hover:bg-[#312d28] dark:bg-[#f3ede0] dark:text-[#131210] dark:hover:bg-[#e3dac7]"
-        >
-          <Plus className="size-4" />
-          <span>
-            {tab === "events"
-              ? "Add Event"
-              : tab === "team"
-                ? "Add Member"
-                : "Upload Photo"}
-          </span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          {tab === "team" ? (
+            <button
+              type="button"
+              onClick={openRolloverDrawer}
+              disabled={currentLeads.length === 0}
+              title={
+                currentLeads.length === 0
+                  ? "No current leads to archive"
+                  : "Move current Leads to Past Teams and clear the current team"
+              }
+              className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[6px] border border-[#dcd4c3] bg-[#f9f5ec] px-3.5 py-2.5 text-[12px] font-semibold tracking-[0.08em] text-[#1e1c19] uppercase transition-colors hover:border-[#bfb5a2] hover:bg-[#ede5d4] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#f3ede0] dark:hover:border-[#494238] dark:hover:bg-[#26221d]"
+            >
+              <Archive className="size-3.5" />
+              <span>Archive Current Team</span>
+            </button>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={openNewDrawer}
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-[#1e1c19] px-4 py-2.5 text-[12px] font-semibold tracking-[0.1em] text-[#f6f0e4] uppercase transition-colors hover:bg-[#312d28] dark:bg-[#f3ede0] dark:text-[#131210] dark:hover:bg-[#e3dac7]"
+          >
+            <Plus className="size-4" />
+            <span>
+              {tab === "events"
+                ? "Add Event"
+                : tab === "team"
+                  ? teamFilter === "archive"
+                    ? "Add Past Member"
+                    : "Add Member"
+                  : "Upload Photo"}
+            </span>
+          </button>
+        </div>
       </div>
 
       {tab === "events" ? (
@@ -1436,53 +1577,89 @@ export function AdminPanel() {
       ) : null}
 
       {tab === "team" && teamFilter === "archive" ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleArchiveMembers.map((member) => (
-            <div
-              key={member.id}
-              className="flex items-center justify-between gap-4 rounded-[8px] border border-[#dcd4c3] bg-[#f9f5ec] p-4 transition-all hover:border-[#bfb5a2] dark:border-[#2e2a24] dark:bg-[#1b1916] dark:hover:border-[#443d34]"
-            >
-              <div className="flex min-w-0 items-center gap-3.5">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="size-12 shrink-0 rounded-[6px] border border-[#dcd4c3] object-cover dark:border-[#332e27]"
-                />
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-[3px] border border-[#dcd4c3] bg-[#f6f0e4] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#5c554b] dark:border-[#332e27] dark:bg-[#131210] dark:text-[#9e9587]">
-                      {member.cohort}
-                    </span>
-                    <h3 className="truncate text-[14.5px] font-bold text-[#1e1c19] dark:text-[#f3ede0]">
-                      {member.name}
-                    </h3>
+        <div className="space-y-4">
+          {archiveCohorts.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setArchiveCohortFilter("all")}
+                className={cn(
+                  "cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors",
+                  archiveCohortFilter === "all"
+                    ? "border-[#1e1c19] bg-[#1e1c19] text-[#f6f0e4] dark:border-[#f3ede0] dark:bg-[#f3ede0] dark:text-[#131210]"
+                    : "border-[#dcd4c3] bg-[#f9f5ec] text-[#5c554b] hover:bg-[#ede5d4] dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#9e9587] dark:hover:bg-[#26221d]"
+                )}
+              >
+                All Years ({allArchiveMembers.length})
+              </button>
+              {archiveCohorts.map((cohort) => (
+                <button
+                  key={cohort.cohort}
+                  type="button"
+                  onClick={() => setArchiveCohortFilter(cohort.cohort)}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-colors",
+                    archiveCohortFilter === cohort.cohort
+                      ? "border-[#4285f4] bg-[#4285f4] text-white"
+                      : "border-[#dcd4c3] bg-[#f9f5ec] text-[#5c554b] hover:bg-[#ede5d4] dark:border-[#332e27] dark:bg-[#1b1916] dark:text-[#9e9587] dark:hover:bg-[#26221d]"
+                  )}
+                >
+                  {cohort.cohort.replace("-", "–")} ({cohort.members.length})
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleArchiveMembers.map((member) => (
+              <div
+                key={member.id}
+                className="flex items-center justify-between gap-4 rounded-[8px] border border-[#dcd4c3] bg-[#f9f5ec] p-4 transition-all hover:border-[#bfb5a2] dark:border-[#2e2a24] dark:bg-[#1b1916] dark:hover:border-[#443d34]"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="size-12 shrink-0 rounded-[6px] border border-[#dcd4c3] object-cover dark:border-[#332e27]"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-[3px] border border-[#dcd4c3] bg-[#f6f0e4] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#5c554b] dark:border-[#332e27] dark:bg-[#131210] dark:text-[#9e9587]">
+                        {member.cohort}
+                      </span>
+                      <h3 className="truncate text-[14.5px] font-bold text-[#1e1c19] dark:text-[#f3ede0]">
+                        {member.name}
+                      </h3>
+                    </div>
+                    <p className="mt-0.5 truncate text-[12px] text-[#665f54] dark:text-[#9e9587]">
+                      {member.branch
+                        ? `${member.role} · ${member.branch}`
+                        : member.role}
+                    </p>
                   </div>
-                  <p className="mt-0.5 truncate text-[12px] text-[#665f54] dark:text-[#9e9587]">
-                    {member.role} · {member.branch}
-                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => startEditArchiveMember(member)}
+                    aria-label={`Edit ${member.name}`}
+                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[5px] border border-[#dcd4c3] bg-[#f6f0e4] text-[#1e1c19] hover:bg-[#ede5d4] dark:border-[#332e27] dark:bg-[#131210] dark:text-[#f3ede0] dark:hover:bg-[#26221d]"
+                  >
+                    <Pencil className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void handleDeleteArchiveMember(member)}
+                    aria-label={`Delete ${member.name}`}
+                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[5px] border border-[#ea4335]/35 bg-[#ea4335]/10 text-[#ea4335] hover:bg-[#ea4335] hover:text-white"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
                 </div>
               </div>
-
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => startEditArchiveMember(member)}
-                  aria-label={`Edit ${member.name}`}
-                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[5px] border border-[#dcd4c3] bg-[#f6f0e4] text-[#1e1c19] hover:bg-[#ede5d4] dark:border-[#332e27] dark:bg-[#131210] dark:text-[#f3ede0] dark:hover:bg-[#26221d]"
-                >
-                  <Pencil className="size-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleDeleteArchiveMember(member)}
-                  aria-label={`Delete ${member.name}`}
-                  className="inline-flex size-8 cursor-pointer items-center justify-center rounded-[5px] border border-[#ea4335]/35 bg-[#ea4335]/10 text-[#ea4335] hover:bg-[#ea4335] hover:text-white"
-                >
-                  <Trash2 className="size-3.5" />
-                </button>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       ) : null}
 
@@ -1558,9 +1735,13 @@ export function AdminPanel() {
               ? "Edit Event"
               : "New Event"
             : tab === "team"
-              ? editingMember
-                ? "Edit Member"
-                : "Add Member"
+              ? teamFilter === "archive"
+                ? editingArchive
+                  ? "Edit Past Member"
+                  : "Add Past Member"
+                : editingMember
+                  ? "Edit Member"
+                  : "Add Member"
               : editingMedia
                 ? "Edit Photo"
                 : "Upload Photo"
@@ -2001,9 +2182,8 @@ export function AdminPanel() {
                 />
               </div>
               <div>
-                <label className={LABEL_CLASS}>Branch *</label>
+                <label className={LABEL_CLASS}>Branch (optional)</label>
                 <input
-                  required
                   value={archiveForm.branch}
                   onChange={(e) =>
                     setArchiveForm((prev) => ({
@@ -2224,6 +2404,197 @@ export function AdminPanel() {
             </div>
           </form>
         ) : null}
+      </SlideDrawer>
+
+      <SlideDrawer
+        open={rolloverOpen}
+        subtitle="TEAM ROLLOVER · D1 + R2"
+        title="Archive Current Team"
+        onClose={() => setRolloverOpen(false)}
+      >
+        <form onSubmit={handleArchiveTenure} className="space-y-5">
+          <div className="rounded-[8px] border border-[#dcd4c3] bg-[#f9f5ec] p-4 dark:border-[#2e2a24] dark:bg-[#1b1916]">
+            <p className="text-[13px] leading-relaxed text-[#4a443c] dark:text-[#cfc7b8]">
+              Moves only the current <strong>Leads</strong> into{" "}
+              <strong>Past Teams</strong> under the cohort year below, and
+              permanently deletes the rest of the current team so you can start
+              a fresh tenure.
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2.5 text-[12px]">
+              <div className="rounded-[6px] border border-[#34a853]/35 bg-[#34a853]/10 px-3 py-2 text-[#1d6e34] dark:text-[#6fe08b]">
+                <div className="font-mono text-[10px] font-semibold tracking-[0.1em] uppercase">
+                  Will Archive
+                </div>
+                <div className="mt-0.5 font-bold">
+                  {rolloverLeads.length} Lead
+                  {rolloverLeads.length === 1 ? "" : "s"}
+                </div>
+              </div>
+              <div className="rounded-[6px] border border-[#ea4335]/35 bg-[#ea4335]/10 px-3 py-2 text-[#b3261e] dark:text-[#ff8a80]">
+                <div className="font-mono text-[10px] font-semibold tracking-[0.1em] uppercase">
+                  Will Delete
+                </div>
+                <div className="mt-0.5 font-bold">
+                  {currentNonLeadsCount} Non-Lead
+                  {currentNonLeadsCount === 1 ? "" : "s"}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label className={LABEL_CLASS} htmlFor="rollover-cohort">
+                Archive Cohort / Year *
+              </label>
+              <input
+                id="rollover-cohort"
+                required
+                value={rolloverCohort}
+                onChange={(e) => setRolloverCohort(e.target.value)}
+                placeholder="2026-27"
+                className={INPUT_CLASS}
+              />
+              <p className="mt-1 text-[11px] text-[#7a7265] dark:text-[#9e9587]">
+                Auto-suggested from previous archives; edit freely.
+              </p>
+            </div>
+            <div>
+              <label className={LABEL_CLASS} htmlFor="rollover-post">
+                Announcement Post (optional)
+              </label>
+              <input
+                id="rollover-post"
+                type="url"
+                value={rolloverAnnouncementUrl}
+                onChange={(e) => setRolloverAnnouncementUrl(e.target.value)}
+                placeholder="https://www.instagram.com/p/..."
+                className={INPUT_CLASS}
+              />
+            </div>
+          </div>
+
+          {archiveCohorts.some((c) => c.cohort === rolloverCohort.trim()) ? (
+            <div className="flex items-start gap-2.5 rounded-[6px] border border-[#ea4335]/40 bg-[#ea4335]/10 px-3.5 py-2.5 text-[12.5px] text-[#b3261e] dark:text-[#ff8a80]">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0" />
+              <span>
+                Cohort <strong>{rolloverCohort.trim()}</strong> already exists
+                in Past Teams. Enter a different year.
+              </span>
+            </div>
+          ) : null}
+
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <label className={LABEL_CLASS}>
+                Leads to Archive ({rolloverLeads.length})
+              </label>
+              <span className="font-mono text-[10.5px] text-[#7a7265] dark:text-[#9e9587]">
+                Branch is optional
+              </span>
+            </div>
+            <div className="max-h-[260px] space-y-2.5 overflow-y-auto pr-1">
+              {rolloverLeads.map((lead, idx) => (
+                <div
+                  key={lead.id}
+                  className="rounded-[6px] border border-[#dcd4c3] bg-[#f9f5ec] p-3 dark:border-[#2e2a24] dark:bg-[#1b1916]"
+                >
+                  <div className="mb-2 flex items-center gap-2.5">
+                    {lead.image ? (
+                      <img
+                        src={lead.image}
+                        alt={lead.name}
+                        className="size-8 shrink-0 rounded-full border border-[#dcd4c3] object-cover object-top dark:border-[#332e27]"
+                      />
+                    ) : (
+                      <span
+                        className="size-3 shrink-0 rounded-full"
+                        style={{ backgroundColor: lead.accentColor }}
+                      />
+                    )}
+                    <span className="truncate text-[13.5px] font-bold text-[#1e1c19] dark:text-[#f3ede0]">
+                      {lead.name}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <input
+                      value={lead.role}
+                      onChange={(e) =>
+                        setRolloverLeads((prev) =>
+                          prev.map((item, i) =>
+                            i === idx ? { ...item, role: e.target.value } : item
+                          )
+                        )
+                      }
+                      placeholder="Role"
+                      className={cn(INPUT_CLASS, "sm:col-span-2 py-1.5 text-[12.5px]")}
+                    />
+                    <input
+                      value={lead.branch}
+                      onChange={(e) =>
+                        setRolloverLeads((prev) =>
+                          prev.map((item, i) =>
+                            i === idx
+                              ? { ...item, branch: e.target.value }
+                              : item
+                          )
+                        )
+                      }
+                      placeholder="Branch (e.g. CSE)"
+                      className={cn(INPUT_CLASS, "py-1.5 text-[12.5px]")}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[6px] border border-[#ea4335]/35 bg-[#ea4335]/5 p-3.5">
+            <label
+              className="mb-1.5 block text-[12px] font-semibold text-[#b3261e] dark:text-[#ff8a80]"
+              htmlFor="rollover-confirm"
+            >
+              Type{" "}
+              <code className="rounded bg-[#ea4335]/15 px-1.5 py-0.5 font-mono">
+                {rolloverCohort.trim() || "cohort"}
+              </code>{" "}
+              to confirm archiving Leads & deleting all current non-leads
+            </label>
+            <input
+              id="rollover-confirm"
+              value={rolloverConfirmText}
+              onChange={(e) => setRolloverConfirmText(e.target.value)}
+              placeholder={rolloverCohort.trim() || "2026-27"}
+              className={INPUT_CLASS}
+            />
+          </div>
+
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="submit"
+              disabled={
+                busy ||
+                rolloverLeads.length === 0 ||
+                !rolloverCohort.trim() ||
+                rolloverConfirmText.trim() !== rolloverCohort.trim() ||
+                archiveCohorts.some((c) => c.cohort === rolloverCohort.trim())
+              }
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-[#ea4335] px-4 py-2.5 text-[12px] font-semibold tracking-[0.1em] text-white uppercase transition-colors hover:bg-[#c5221f] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              <Archive className="size-4" />
+              <span>
+                Archive {rolloverLeads.length} Leads & Clear Current Team
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setRolloverOpen(false)}
+              className="cursor-pointer rounded-[6px] border border-[#dcd4c3] px-4 py-2.5 text-[12px] font-semibold text-[#5c554b] hover:bg-[#ede5d4] dark:border-[#332e27] dark:text-[#9e9587] dark:hover:bg-[#26221d]"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
       </SlideDrawer>
 
       {toast ? (

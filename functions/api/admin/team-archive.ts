@@ -55,11 +55,10 @@ export async function onRequestPost({ request, env }: PagesContext) {
     ? String(body.announcementUrl).trim()
     : null;
 
-  if (!cohort || !name || !role || !branch || !image) {
+  if (!cohort || !name || !role || !image) {
     return json(
       {
-        error:
-          "cohort, name, role, branch, and image are required",
+        error: "cohort, name, role, and image are required",
       },
       400
     );
@@ -150,8 +149,18 @@ export async function onRequestDelete({ request, env }: PagesContext) {
     .run();
 
   if (existing?.image?.startsWith("/api/assets/")) {
-    const key = existing.image.slice("/api/assets/".length);
-    await env.MEDIA_BUCKET.delete(key);
+    const [inCurrent, inArchive] = await Promise.all([
+      env.DB.prepare("SELECT 1 FROM team_members WHERE image = ? LIMIT 1")
+        .bind(existing.image)
+        .first(),
+      env.DB.prepare("SELECT 1 FROM past_team_members WHERE image = ? LIMIT 1")
+        .bind(existing.image)
+        .first(),
+    ]);
+    if (!inCurrent && !inArchive) {
+      const key = existing.image.slice("/api/assets/".length);
+      await env.MEDIA_BUCKET.delete(key);
+    }
   }
 
   return json({ deleted: id });
