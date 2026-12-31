@@ -2,6 +2,14 @@ import { SOCIALS } from "@/lib/socials";
 import Link from "next/link";
 import { GdgLogo } from "@/components/gdg/gdg-logo";
 
+const REPOSITORY = "https://github.com/GDGoC-HBTU/gdgoc";
+const PROJECT_LINKS = [
+  { label: "GitHub", href: REPOSITORY },
+  { label: "Source Code License", href: `${REPOSITORY}/blob/main/LICENSE` },
+  { label: "Branding Policy", href: `${REPOSITORY}/blob/main/BRANDING.md` },
+  { label: "Privacy Policy", href: `${REPOSITORY}/blob/main/PRIVACY.md` },
+];
+
 type FooterLink =
   | { readonly label: string; readonly href: string; readonly external: true }
   | { readonly label: string; readonly href: string; readonly external?: false };
@@ -100,11 +108,23 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-[#dcd4c3] pt-7 dark:border-[#2a2620]">
-          <p className="text-[12.5px] tracking-[0.02em] text-[#665f54] dark:text-[#9e9587]">
-            Google Developer Groups On Campus &bull; Harcourt Butler Technical
-            University, Kanpur
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#dcd4c3] pt-7 text-[12.5px] text-[#665f54] dark:border-[#2a2620] dark:text-[#b7aea0]">
+          <p>
+            © 2026 GDGoC HBTU · Built with <span aria-label="love" role="img">❤️</span> by the Web Development Team
           </p>
+          <nav aria-label="Project and policies" className="flex flex-wrap gap-x-5 gap-y-3">
+            {PROJECT_LINKS.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xs font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285f4]"
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>
